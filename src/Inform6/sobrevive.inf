@@ -1,0 +1,2214 @@
+!% +language_name=Spanish
+!% -~S~D
+
+! Convertido desde Inform 6 a Inform 6 SP:
+! - se comienza el trabajo de convertirlo al español en Abril de 2010.
+! Los fuentes originales fueron creados por txtMap:
+! ! generado por GLULXI6GB@txtMap, v0.3/ v0.46 20080803
+! ! Thu Dec 31 11:50:21 2009
+
+Replace swingSub;
+Replace singSub;
+Replace tasteSub;
+
+Constant Story "Sobrevive";
+Constant Headline "^Capturado por el enemigo, escapar será la menor de tus preocupaciones...^^";
+Constant NO_SCORE;
+Constant SMW_PROPORTIONAL;			! Use proportional window
+Constant SMW_NOGRAPHICS;
+
+Release 2;
+
+! Colors
+Constant SMW_SCBACK 		SMW_CLR_BLACK;
+Constant SMW_SCTEXT 		SMW_CLR_WHITE;
+Constant SMW_SCEMPH 		SMW_CLR_GREY;
+Constant SMW_SCHEAD 		SMW_CLR_CYAN;
+Constant SMW_SCINPU 		SMW_CLR_GREY;
+Constant SMW_SCPREF 		SMW_CLR_GREEN;
+Constant SMW_SCNOTE 		SMW_CLR_CYAN;
+
+StatusLine time;
+
+Constant AMUSING_PROVIDED;
+
+[ amusing;
+	print "Este tipo de juego es
+    		el arquetípico del juego casual, algo a lo que dedicar
+		más o menos unos minutos
+		y terminar rápido.
+		Normalmente, este tipo de juegos son de una sola localidad,
+		con un montón de objetos
+		y puzzles a resolver,
+		que a veces coinciden con un determinado argumento y, sin
+		embargo, la mayor parte de las veces no. Pero es que esas
+		eran las condiciones que pedían desde el concurso al que
+		esta obra de ficción fue presentada.
+		Esta aventura gráfico-textual la presenté al concurso de
+		juegos casuales de JayisGames, una web sobre juegos
+		~casual~, que esta vez decidió centrarse sobre los juegos
+		de texto. De hecho, la versión que se presentó al concurso
+		es la versión ~sólo texto~.^
+
+		Este relato interactivo está basado en una historia real.
+		Encontré parte de los detalles en internet
+		mientras buscaba algo que me inspirara para un juego acerca
+		de una ~escapatoria~.
+		Lo cierto es que estoy un poco cansado de la típica trama
+		de los aliados
+		capturados por los malvados agentes del eje, así que
+		decidí buscar algo que sugiriera exactamente
+		la situación contraria.^
+
+		Fue entonces cuando me encontré con un avión de combate
+		alemán, que tuvo que realizar un aterrizaje forzoso en suelo
+		inglés, y tras un tiempo de investigación por internet
+		descubrí que podría perfectamente haber
+		sido Ernst Poschenrieder, quien efectivamente fue capturado
+		tras estrellar su Messerschmitt en 1940.
+		Por supuesto, su historia fue muchísimo menos dramática.^"
+	;
+
+	s_fixed();
+	print "Después de un combate aéreo, que motivó el aterrizaje
+		forzoso, fue entregado a la policía militar inglesa.
+		Varios años tras la guerra,
+		volvió al pueblo (BroomHill, en Kent, en 1955) para dar las
+		gracias a la chica que le había ayudado, y al médico que
+		le había atendido. Estos le habrían salvado de una multitud
+		de paisanos enfurecidos, armados con azadas y
+		y otros aperos de cultivo. El médico, además, le había
+		atendido de una fuerte contusión en la espalda.
+	^^";
+
+	s_note();
+	print "^Creado por Baltasar, usando Inferno en
+		Thu Dec 31 11:50:21 2009^"
+	;
+	print "^Traducido al español por Baltasar, en mayo-julio de 2010^";
+	s_normal();
+	waitPage();
+];
+
+
+Include "Parser";
+Include "infglk";
+Include "smw";
+Include ">sobrevive.bli";
+Include "util";
+
+Object LibraryMessages
+with
+	before [;
+		Miscellany:
+			if ( lm_n == 3 ) {
+				print "Has muerto";
+				rtrue;
+			}
+			else
+			if ( lm_n == 4 ) {
+				print "¡Has sobrevivido!¡Eres libre!";
+				rtrue;
+			}
+	]
+;
+
+Include "VerbLib";
+Include "SpanishG";
+Include "character";
+
+object Limbo "Limbo";
+
+class Room
+has light;
+
+
+
+class Thing;
+
+class SceneryThing
+class Thing
+has scenery;
+
+[ waitPage;
+    wait( "...^" );
+];
+
+[ type txt;
+	s_fixed();
+	print (string) txt, "^";
+	s_normal();
+    	waitPage();
+];
+
+[ intro;
+	print "(Aquellos que juegan por primera vez deben teclear 'AYUDA' ante
+		   el prompt: '>'. Teclea 'CRÉDITOS' para obtener información sobre este relato.^";
+	print "Pulsa ENTER cada vez que veas: '...')";
+	wait();
+	print "^^";
+	viewImageCenter( picDown );
+	playSound( SMW.chan1, sndPlaneFlying, -1, SMW_VOLUME_NORMAL );
+	player.say( "Aufmerksamkeit! Hilfe! Ich bin Absturz auf ...!" );
+	type( "Perdiendo altura por momentos, esforzándote en tirar
+	       de la palanca de mando, sabes que no es posible hacer nada
+	       aparte de intentar levantar el morro del caza.^
+	       El miedo crece en tu interior al tiempo que los
+	       bosques pasan en rápida sucesión, cada vez más cerca, cada
+	       vez más altos... hasta que es posible distinguir perfectamente
+	       las copas de los árboles: se te antojan cual fieros barrotes
+	       contra los que se estrellará el avión cual pajarillo herido."
+	);
+
+	type( "Y entonces, un claro. Una calva en la inmensidad del verde océano
+		de bosques aparece ante ti, justo a tiempo."
+	);
+	viewImageCenter( picFlying );
+
+	type( "¡La munición! Rápidamente disparas tus ametralladoras contra
+		los últimos árboles y el principio del claro, tratando de
+		dejar fuera del avión todos los explosivos que puedan
+		frustrar el aterrizaje en el último momento, con una
+		violenta explosión."
+	);
+
+	type( "¡Contacto!... ahí va el tren de aterrizaje...
+		el avión salta sobre el terreno desigual, que afortunadamente
+		resulta ser una colina con algo de pendiente hacia arriba."
+	);
+	type( "Otra vez, y otra, el miedo casi impide tus movimientos,
+		agarrotando tus brazos, que tiran con todas sus fuerzas de
+		la maldita palanca."
+	);
+	player.think( "Vamos, sube el morro. Vamos, vamos, sólo un poco,
+			por el amor de Dios."
+	);
+	wait();
+	silenceAll();
+	clearMainWindow();
+	playSound( SMW.chan1, sndPlaneCrash, 1, SMW_VOLUME_NORMAL );
+	type( "¡CRASH!" );
+	waitPage();
+	wait();
+	type( "Bump." );
+	type( "Bump. Bump." );
+	type( "Tu mente parece despertar de un pesado sueño, una
+		cruenta pesadilla. Te deslizas en la realidad de nuevo,
+		ganando consciencia poco a poco de tu cuerpo, quejándose
+		éste del dolor."
+	);
+	type( "Empiezas a ser consciente de lo que te rodea. Al principio,
+		son tan solo sensaciones: tus miembros, inmóviles y
+		extendidos a lo largo
+		de tu cuerpo, la hierba, fresca y cómoda bajo tu espalda...
+		¡Tu espalda!... tu agradable y progresivo paseo por los
+		bordes de la consciencia se transforma en un repentino ataque
+		de pánico, ante la posibilidad que se haya roto. Duele...
+		¿Será sólo una contusión? No puedes pensar, sólo tratas de
+		hacer que, primero, tu mente responda."
+	);
+	type( "La lucha con tu mente, esforzándose con tu cuerpo.
+		 ¡Muévete!, ¡muévete!...^
+		Y entonces, sucede. Finalmente, mueves un dedo, un
+		brusco latigazo sacude tu pierna derecha. Todo está bien.
+		Te relajas. Todo está bien."
+	);
+	type( "Bueno, casi." );
+	type( "Entonces, recuerdas; en realidad, nunca
+		lo olvidaste, aunque hasta ahora no fuera tu más alta
+		prioridad. Es un milagro que estés vivo, pero sí, en
+		cualquier caso este es territorio enemigo."
+	);
+	type( "Por fin, abres tus ojos. Una pequeña multitud se reúne a
+		tu alrededor."
+	);
+];
+
+[ end;
+	player.think( "¿Y este maletín?¿Qué tendría dentro?" );
+	type( "Lo abres muy despacio, temeroso ante el pensamiento de lo
+		que te pudieran haber hecho con lo que había dentro.
+		Por fin, su contenido refleja la luz, y no puedes creer
+		lo que ven tus ojos..."
+	);
+	type( "El maletín solo contiene una vajilla.
+		Por un momento, parece que brota de otra persona,
+		pero eres tú.
+		No has podido evitar lanzarte a una risa frenética,
+		que acaba en llanto.
+		Tiene que ser una broma. No puede ser posible."
+	);
+	type( "Era un montaje, un fraude. No iba a pasar nada.
+		Sólo querían asustarte, para obtener toda la información
+		que pudieran sonsacarte. Todo a través de un montaje cirquense,
+		de terror. Miedo a cambio de información." );
+	type( "Resoplas, como riendo a tu pesar." );
+	player.think( "Hicieron un trabajo jodidamente bueno." );
+
+	if ( clock.getHour() > 17
+	  || clock.getHour() < 16 )
+	{
+		type( "Repentinamente, te sientes inútil, torpe...
+			exhausto, dejas descansar tu cuerpo en el suelo y... duermes
+			pesadamente." );
+		clock.setClock( 16, 43 );
+	}
+
+	type( "Te encaminas hacia la escalera, cansado, exhausto, derrotado.
+		Las primeras preguntas sobre qué hacer ahora saltan de tu mente."
+	);
+
+        SilenceAll();
+        playSound( SMW.chan1, sndWind, -1 );
+
+	type( "Sales de la cabaña lentamente, con cuidado... Los ojos reciben más claridad
+		de la que pueden soportar, y el aire fresco golpea tu cara. Al poco,
+		tus ojos se acostumbran a la luz, y todo se transforma en un momento muy
+		agradable, notando como una sensación de bienestar se extiende por tu cuerpo.
+		Cierras los ojos de nuevo y respiras, como si fuese un acto totalmente nuevo
+		y apasionante." );
+	playerTo( locHut, 2 );
+	type( "Tras un rato, abandonas la cabaña para dirigirte a una pequeña
+		elevación del terreno que domina el valle."
+	);
+	playerTo( locElevation, true );
+	type( "Suspiras. Un paisaje maravilloso. Respiras lentamente ahora, dejando que el aire
+		escape durante un largo momento tras cada inspiración. Lo estás disfrutando."
+	);
+	type( "Te das cuenta de que no has visto nada parecido hasta ahora, ni siquiera
+		desde tu avión, nunca con este detalle de cada roca, cada árbol,
+		cada sombra, o cada reflejo del sol."
+	);
+	type( "No tienes ni idea de lo que vas a hacer ahora. No lo sabes, pero..." );
+	player.think( "No me importa. Estoy vivo. Eso es lo realmente importante." );
+	type( "Te sientas en una roca plana, dejando que tus ojos vaguen por el magnífico
+		valle. Sabes que tienes mucho, mucho tiempo." );
+	deadflag = 2;
+];
+
+[ initialise;
+	! Prepare ---
+	changePlayer( ernst );
+	ernst.prepareAllCharacters();
+	clock.setClock( 14, 17 );
+	location = locHill;
+	startTimer( locHill, 3 );
+
+	! Start ---
+	initializeSMW( 50 );
+	intro();
+];
+
+! ================= Rooms ===============
+
+SequentialMessages StormMsgs
+with
+	messages
+		"La tormenta parece volverse más furiosa a cada minuto que pasa.
+			Las ráfagas de viento golpean violentamente las
+			paredes de la cabaña"
+		"Parece como si la tormenta estuviera justo encima de la cabaña.
+			A cada rayo le sucede un trueno instantáneamente."
+		"La tormenta ruge fuera de la cabaña."
+		"Un golpe de viento golpea con furia la pared oeste de la cabaña,
+			pareciendo, a tus ojos, combarse hacia dentro.
+			Afortunadamente, la ráfaga deja de soplar, y la pared
+			sobrevive."
+		"Una violenta ráfaga golpea una ventana más arriba."
+		"La puerta que lleva al primer piso se mueve ligeramente en sus goznes.
+			Debe haber corriente; quizás alguna ventana se ha roto."
+		"La tormenta parece volverse más violenta a cada segundo."
+		"La tormenta ruge ensordecedoramente."
+;
+
+SequentialMessages PcThirsty
+with
+	messages
+		"Estás terriblemente sediento."
+		"Necesitas beber, y necesitas hacerlo ahora. Esto es muy incómodo."
+		"Tu boca se encuentra muy seca. Es muy desagradable y además,
+			te hace sentir enfermo."
+		"Lo que sea que haya dentro de la botella, necesitas beber.
+			Cualquier cosa. Lo que sea."
+		"Esa bebida debe contener un narcótico o algo así.
+			Sea lo que sea, piensas que es mejor que nada."
+		"Necesitas beber cualquier cosa que puedas."
+		"Te sientes sediento. Terriblemente sediento."
+;
+
+SequentialMessages Sleepy
+with
+	messages
+		"Te encuentras muy somnoliento. Te preguntas que habrá en esa
+			botella exactamente."
+		"Cabeceas un par de veces. Es desagradable, pues en ciertos
+			momentos parece inundarte una necesidad imbatible."
+		"Sientes que necesitas dormir."
+		"Cierras los ojos. Entonces los abres de nuevo, como despertando de una
+			pesadilla. Desgraciadamente, esto no es una pesadilla de la que
+			te puedas despertar."
+		"Estás medio dormido."
+		"Encuentras difícil permanecer despierto."
+		"Abres los ojos. Parece que te quedaste un momento dormido."
+;
+
+
+! [Este es el lugar donde sucederá la acción.]
+Room locBasement "Sótano"
+private
+	day 0,
+with
+	description [;
+		if ( questioner notin self
+		  && objCorpse notin self )
+		{
+			self.changeScene();
+		}
+
+		viewImageCenter( picBasement );
+                playSound( SMW.chan1, sndWind, -1 );
+
+		if ( self.getDay() == 0 ) {
+			print "^^Frente a ti, la escalera alcanza con
+				sus últimos peldaños una tímida luminosidad que trata
+				de penetrar patéticamente las tinieblas
+				en derredor de tu silla, cerca de una mesa que te
+				oculta los últimos peldaños. Un constante goteo en el
+				suelo pétreo se oye regularmente por detrás de ti,
+				en alguna parte hacia tu izquierda."
+			;
+			playSound( SMW.chan2, sndRainingOutside, -1 );
+		} else {
+			print "^^Frente a ti, la escalera alcanza con
+				sus últimos peldaños el piso superior, mientras
+				los rayos de luz, entrando ahora sobre todo por el
+				techo, iluminan la estancia, y hacen brillar
+				la mesa."
+			;
+			playSound( SMW.chan2, sndRainingInside, -1 );
+		}
+
+		print " ";
+		<Examine objWalls>;
+
+		print "Cerca de tu cabeza,
+			el suelo de madera del primer, y único, piso parece
+			quejarse con crujidos que se repiten al ritmo
+			del viento. En alguna parte por encima, una ventana
+			también retiembla a merced de los elementos.
+		^";
+
+		rtrue;
+	],
+	getDay [;
+		return self.day;
+	],
+	passOneDay [;
+		self.handleEventsAtNight();
+		++self.day;
+		self.setDayDawn();
+		rtrue;
+	],
+	cant_go [;
+		player.think( "Es difícil ir a cualquier parte, estando así." );
+		rtrue;
+	],
+	changeScene [;
+		type( "Los soldados te cogen en volandas, haciéndote casi despegar
+			de la parte superior de la escalera, para aterrizar
+			en el suelo de piedra. Te empujan y te obligan a sentarte
+			en una silla, atando tus manos a la espalda, y después
+			asegurando el torso al respaldo. Finalmente, terminan por
+			amordazarte, de manera que no puedes articular palabra,
+			aunque todavía puedes abrir y cerrar los dientes un poco."
+		);
+
+		move player to objChair;
+		type( "Saludan al doctor y suben las escaleras...
+				la puerta queda abierta."
+		);
+		move questioner to self;
+		move guards to locHut;
+		player.setTied();
+		startTimer( guards, 10 );
+		self.setDawnClock();
+
+		questioner.conversation();
+	],
+	chkDeadInimnent [;
+		if ( ~~player.isHydrated() ) {
+			type( "Estás sediento, terriblemente sediento." );
+			type( "Te sientes miserablemente mal, además de
+				mareado y enfermo."
+			);
+			player.think( "Sólo es cuestión de tiempo. No sobreviviré
+					a otra noche como está. No lo
+					conseguiré."
+			);
+			player.die();
+		}
+
+		if ( self.getDay() > 1 ) {
+			type( "Te sientes miserablemente mal, además de
+				mareado y enfermo."
+			);
+			player.think( "Sólo es cuestión de tiempo. No sobreviviré
+					a otro día como este. No hay
+					esperanza."
+			);
+			player.die();
+		}
+
+		rtrue;
+	],
+	setDawnClock [;
+		clock.setClock( 16, 42 + random( 15 ) );
+	],
+	setDayDawn [;
+		self.setDawnClock();
+
+		wait();
+		wait();
+
+		type( "Despiertas. Bueno, es una manera de describirlo. Sería
+			más adecuado decir que simplemente abres los ojos."
+		);
+		type( "Ha amanecido otro día. Rayos de cálido sol entran en el
+			sótano. Sin embargo, es bastante tarde. Debe de ser un
+			efecto secundario de lo que sea que metieran en esa
+			bebida."
+		);
+
+		self.chkDeadInimnent();
+
+		rtrue;
+	],
+	handleEventsAtNight [;
+		! El día 0, un árbol rompe la pared de la cabaña
+		if ( self.getDay() == 0 ) {
+			type( "Caes en un sueño que es por momentos reparador,
+				por momentos frenético."
+			);
+			type( "Hasta que algo te distrae del descanso..." );
+	                playSound( SMW.chan1, sndFallenTree, 1 );
+			type( "¡CRASH!" );
+			type( "¡THUMP!" );
+
+			playSound( SMW.chan1, sndRainingInside, -1 );
+			playSound( SMW.chan2, sndWind, -1 );
+
+			type( "Un gran ruido te despierta. No podrías decir cómo
+				ha pasado, pero la copa de un árbol se ha
+				abierto paso dentro del sótano al caer.
+				Aunque algunas partes de techo se han roto,
+				principalmente es el muro opuesto a ti el que
+				exhibe una gran brecha y parece a punto de derrumbarse."
+			);
+			player.think( "La tormenta debe de haber debilitado
+				el árbol y haberlo lanzado contra la cabaña.
+				¡Oh, Dios mío!"
+			);
+			type( "Tiemblas de frío. O eso supones. Sí, ahora el frío
+				ya no sólo está en todas partes, sino que también
+				se cuela por el boquete abierto en el muro.
+				La nieve entra al soplo de la tempestad,
+				amontonándose en la entrada donde yacen las
+				ramas del árbol."
+			);
+			type( "Esperas,... te desesperas, debería..." );
+			type( "Y entonces... nada. Si esperabas que al menos
+				este ruido dispararía una alarma o alertaría a algún
+				otro guardia, estabas equivocado."
+			);
+			player.think( "¿Mortalmente equivocado?" );
+			type( "Ríes. Histéricamente, desquiciadamente. En tu
+				imaginación tu risa de locura hace eco contra
+				lo que queda de las paredes de la cabaña, pero
+				cuando quieres darte cuenta no es más que un
+				patético sonido amortiguado por la mordaza,
+				que se convierte rápidamente en gimoteo."
+			);
+			player.think( "Soy patético. Mi patética vida no vale
+					nada, no importa nada en medio
+					de la nada."
+			);
+			type( "Suspiras. Tratas de respirar con normalidad." );
+			player.think( "No es el momento de empezar a pensar así,
+				me temo."
+			);
+			type( "Sientes un escalofrío." );
+			player.think( "En realidad, la situación no ha cambiado
+				nada. Sólo hace un poco más de frío."
+			);
+			type( "Tus pies están fríos. Es muy desagradable." );
+			player.think( "Es el mejor momento para pensar
+					positivamente."
+			);
+			type( "Tratas de acomodarte para pasar la noche.
+				Es más difícil. Hace frío, y además hay mucho
+				más ruido."
+			);
+			type( "Pero también estás agotado..." );
+			player.think( "Física y emocionalmente, me temo." );
+			type( "Apoyas la barbilla contra el pecho. En
+				seguida te sientes somnoliento..." );
+			wait();
+		}
+
+		! Un lobo entra por el boquete en la pared...
+		if ( self.getDay() == 0 ) {
+			type( "¡Thump!" );
+			type( "No sabes cuánto tiempo llevas durmiendo." );
+			type( "Un golpe pesado, como algo que cae al suelo,
+				te despierta." );
+			player.think( "¿Eh?... ¿Qué?... ¿Qué pasa?" );
+			player.think( "Parecía que algo golpeaba el suelo..." );
+			type( "Definitivamente, algo había caido al suelo.
+				Una gran parte de la pared del muro, que había
+				quedado precariamente colgada del techo,
+				después de que cayera el árbol."
+			);
+			type( "Pero eso no sería motivo de pánico." );
+			type ( "Lo que realmente daba miedo eran aquellos
+				 dos pequeños puntos que ahora eras capaz de
+				 ver a través del hueco en la pared, más grande
+				 que antes, si cabe."
+			);
+			player.think( "¡Venga, ya...! No es nada." );
+			wait();
+			player.think( "Seguro que no es nada, sólo algún tipo
+					de ilusión óptica."
+			);
+			wait();
+			type( "Llegaste a convencerte a ti mismo, durante
+				un segundo, de que estabas a salvo.
+				Se trataba de algún caprichoso juego de luces...
+				Aunque alguna parte de tu mente era temerosamente
+				consciente de que la única luz presente era la que
+				provenía del primer piso y se colaba por la puerta:
+				pero era tan débil que no explicaba aquel
+				extraño par de puntos."
+			);
+
+			player.think( "Seguro. Es sólo la luz
+				reflejándose en algo. Bueno, algún par de cosas..." );
+			type( "Buscaste algún par de objetos metálicos que explicaran
+				aquello, pero no pudiste encontrarlos."
+			);
+			type( "Y eso hizo que volvieras a tu estado de alerta.
+				Aunque no estabas haciendo ningún esfuerzo, jadeabas
+				pesadamente. Los puntos aún no se habían movido,
+				pero temías que lo hicieran en cualquier momento. Lo
+				que era todavía peor, si tuvieras que decir a dónde
+				estaba apuntando aquella fantasmagórica mirada..."
+			);
+			player.think( "Me apuntan a mi." );
+
+			type( "Vuelves a sentir un escalofrío Pero esta vez
+				no es por el frío. Ni siquiera lo sientes ya.
+				Estás demasiado atemorizado, muerto de miedo."
+			);
+			player.think( "Vamos, cálmate... No es... nada." );
+			wait();
+			player.think( "Nada." );
+			type( "Entonces ambos puntos parpadearon... al mismo tiempo." );
+			player.think( "¿Pero qué...?" );
+			type( "Que aquello fuera una ilusión óptica era
+				indefendible. Cuando además ambos puntos empezaron
+				también a moverse, exactamente al unísono,
+				no tuviste más remedio que admitir que algún tipo
+				peligro se aproximaba, de igual forma que un nudo
+				se iba formando en tu garganta."
+			);
+			wait();
+			type( "Ambos puntos se volvieron más grandes y más
+				brillantes a medida que que se acercaban a ti,
+				hasta que, repentinamente, la figura albergando
+				aquel par de ojos fantasmales entró en el débil
+				círculo de luz proveniente de las escaleras."
+			);
+
+			player.think( "¡Dios me guarde! ¡Es un lobo enorme!" );
+			playSound( SMW.chan2, sndGrowlingWolf, -1, SMW_VOLUME_NORMAL );
+			type( "El lobo seguía moviéndose bajo la tenue luz,
+				seguía movíendose hacia... ti.
+				Después de un momento, sin embargo..."
+			);
+			player.think( "No me estaba mirando a mi.
+				Mira... al cadaver"
+			);
+			type( "Quizás el olor a descomposición del cadáver
+				le había atraído a aquella bestia hasta allí"
+			);
+			wait();
+			type( "Lanzas una mirada rápida al cadáver, y otra, temerosa,
+				al lobo."
+			);
+			player.think( "¡Ahora sí me está mirando a mi!" );
+			type( "Fijando su mirada en ti, muestra los dientes y gruñe..." );
+			player.think( "No puede ser verdad. ¡Oh, Dios mío, no puede
+					estar pasándome a mi!"
+			);
+			type( "El lobo mostró sus dientes de nuevo, acercándose
+				al cadáver mientras fija la mirada en ti."
+			);
+			player.think( "No parece darse cuenta de que estoy atado." );
+
+			playSound( SMW.chan2, sndWolfEating, 1, SMW_VOLUME_HIGH );
+
+			type( "Con un movimiento rápido que demuestra que no le
+				interesas en absoluto, ha mordido ya al hombre y
+				está masticando su carne. Grandes charcos manchan el suelo
+				a su alrededor en segundos, al escapar chorros
+				de sangre de la boca de la bestia."
+			);
+
+			SilenceAll();
+			playSound( SMW.chan1, sndRainingInside, -1, SMW_VOLUME_LOW );
+			playSound( SMW.chan2, sndWind, -1 );
+
+			type( "En cuestión de minutos, el cadáver ha sido totalmente
+				comido y masticada ante tus aterrorizados ojos. El
+				lobo te mira de nuevo, relamiéndose, satisfecho."
+			);
+			player.think( "¿Y ahora qué? ¿¡Me toca a mi!?" );
+			player.think( "Dios santo! ¿Podría esta fiera salvaje
+					estar hambrienta todavía?
+					Por el amor de Dios, ¿estoy a salvo o no?"
+			);
+			type( "El lobo clava su mirada en ti, mostrando algo de su
+				dentadura ensangrentada. Quizás esté calculando
+				si mereces la pena como postre o no. O quizás,
+				simplemente se pregunta si tiene más hambre."
+			);
+			player.think( "¡Por Dios santo! ¡Santa Madre de Dios,
+				no dejes que pase!"
+			);
+			type( "El sudor cubre tu cuerpo bajo tus ropas,
+				alrededor de tus ataduras. Indefenso,
+				sabes que no puedes hacer nada.
+				No puedes evitar que tu mente invoque
+				lo que te parece que serán tus últimos
+				pensamientos. Tu familia, allá en Alemania.
+				Tu casa... cualquier otra cosa parece tan
+				poco valiosa ahora. Tu avión, la Luftwaffe,
+				la guerra. Un malgasto de vida y de fuerzas.
+				De tiempo de vida... La vida parece
+				diferente repentinamente ahora:
+				preciosa, escasa, especial... desde un
+				punto de vista que no pudiste apreciar
+				antes."
+			);
+			player.think( "Dios os bendiga a todos." );
+			type( "El lobo gira la cabeza hacia el cadáver de nuevo." );
+			wait();
+			type( "Y entonces se da la vuelta y se va." );
+			type( "Una inspiración profunda, y después un largo
+				suspiro. Después de un momento, abres tus ojos
+				de nuevo."
+			);
+			player.think( "¡No puedo creelo! ¡No puedo creerlo! ¡Estoy vivo!" );
+			type( "Las lágrimas emborronan tu vista,
+				y frenéticamente lloras en la más profunda
+				desesperación. Y de alegría. Y de desesperación
+				de nuevo."
+			);
+			type( "Después de un momento, comienzas a relajarte.
+				El estrés del episodio se cierne de una sola vez
+				sobre ti, desmayándote en un sueño reparador."
+			);
+
+			objCorpse.setDevoured();
+		}
+	],
+	each_turn [;
+		! Las ratas aparecen en el escenario
+		if ( rats notin self
+		 && self.getDay() == 0
+		 && clock.getHour() >= 17
+		 && clock.getHour() >= 15
+		 && random( 100 ) > 35 )
+		{
+			move rats to self;
+			type( "Te das cuenta de unos movimientos
+				y sonidos frente a ti."
+			);
+			type( "Pronto, resulta obvio saber a
+				qué se deben: ratas."
+			);
+			type( "Es increíble que puedan vivir aquí." );
+		}
+
+		! Messages about feeling sleepy
+		if ( ( turns % 6 ) == 0 ) {
+			print (string) Sleepy.getNextMessage(), "^";
+		}
+
+		! Messages about coldness and the storm
+		if ( self.getDay() == 0 ) {
+			if ( ( turns % 3 ) == 0 ) {
+				if ( random( 100 ) > 40 )
+						type( StormMsgs.getNextMessage() );
+				else	{
+					if ( ~~player.isHydrated() ) {
+						print (string) PcThirsty.getNextMessage(), "^";
+					}
+				}
+			}
+		}
+
+		! Here it goes the code that controls the pass of days
+		! You start at about 5pm, and should be resting after 6pm
+		if ( clock.getHour() >= 18
+		 && clock.getMinute() >= 0
+		 && random( 100 ) > 50 )
+		{
+			! Finish the day, time to sleep
+			player.putToSleep();
+		}
+	],
+;
+
+SceneryThing objWalls "paredes" locBasement
+with
+	name_mp 'paredes' 'muros',
+	name_m 'pared' 'muro',
+	name_f 'rota',
+	description [;
+		print "Las paredes son de piedras irregulares,
+			de diferentes formas y tamaños
+			constituyen la cimentación sobre la que se asienta el
+			humilde edificio. Una película de humedad cubre la
+			base de roca, mientras algunos huecos hacen de
+			confortable hogar para el musgo.";
+
+		if ( locBasement.getDay() > 0 ) {
+			print " Una de las paredes está rota, como recuerdas
+				   de la noche pasada.";
+		}
+
+		print "^";
+		rtrue;
+	],
+	react_before [;
+		Examine:
+			if ( noun == u_obj ) {
+				"Sólo se ve la madera del piso superior.";
+			}
+			else
+			if ( noun == d_obj ) {
+				"Frío suelo de piedra.";
+			}
+	],
+has female pluralname;
+
+SceneryThing objDrop "goteo" locBasement
+with
+	name 'goteo',
+	description "Un goteo constante se distingue detrás de ti.",
+	react_before [;
+		Listen:
+			<<examine objDrop>>;
+	],
+;
+
+SceneryThing objStair "escalera" locBasement
+with
+	name_f 'escalera',
+	name_fp 'escaleras',
+	name_m 'peldaño',
+	name_mp 'peldaños',
+	description "Bastos peldaños que conducen a la superficie."
+has female;
+
+SceneryThing objBasementDoor "puerta" locBasement
+with
+	name 'puerta',
+	description "La gruesa puerta en la parte de arriba de las escaleras, está abierta."
+;
+
+SceneryThing objChair "silla" locBasement
+with
+	name 'silla',
+	description "Una sólida silla.",
+	before [;
+		Swing, Push, Pull, Turn:
+			if ( objCorpse.isDevoured() )
+					<<Fall>>;
+			else	<<Jump>>;
+	],
+has supporter enterable female;
+
+SceneryThing objTable "mesa" locBasement
+with
+	name 'mesa',
+	description [;
+		print "La mesa parece gastada, y múltiples grietas se aprecian
+			en su superficie. Es gruesa, sin embargo, y a prueba
+			de bombas después de todo. Como todo por aquí, una
+			capa de humedad la cubre casi por entero.";
+
+		<<search self>>;
+	],
+	before [;
+		Enter:
+			<<jump>>;
+	],
+has supporter female ;
+
+Thing objBriefcase "maletín" objTable
+with
+	name 'maletin',
+	description "Un caja de mediano tamaño, con forma de maletín, y
+			recubierta de cuero.",
+	before [;
+		Open:
+			player.think( "Estoy atado. No puedo hacer eso." );
+			rtrue;
+	],
+has openable;
+
+Thing objHandkerchief "pañuelo" objTable
+private
+	wet false,
+with
+	name 'panuelo' 'trapo',
+	description [;
+		print "El pañuelo de tu interrogador. Probablemente no
+			demasiado limpio, pero tiene buena apariencia
+			de todas formas."
+		;
+
+		if ( self.isWet() ) {
+			print " Está empapado.";
+		}
+
+		print "^";
+		rtrue;
+	],
+	isWet [;
+		return self.wet;
+	],
+	setWet [;
+		self.wet = true;
+	],
+	setNotWet [;
+		self.wet = false;
+	],
+	after [;
+		Drop:
+			move self to objTable;
+	],
+	before [;
+		Drink, Taste:
+			<<Squeeze self>>;
+
+		Squeeze:
+			if ( self notin player ) {
+				<<Take self>>;
+			}
+
+			if ( ~~self.isWet() ) {
+				player.think( "Esto es, bueno... asqueroso.
+						Después de todo, sólo hay sudor
+						en este trapo."
+				);
+				move self to objTable;
+				type( "Vuelves a soltar el pañuelo sobre la mesa." );
+				rtrue;
+			}
+
+			type( "Sabes que estabas sediento, pero ha sido terrible.
+				   Bebes el agua que proviene del pañuelo, y la
+				   sed cesa por un momento."
+			);
+			player.think( "Por lo menos, no moriré de deshidratación
+						   en las próximas horas."
+			);
+
+			player.setHydrated();
+			self.setNotWet();
+
+			move self to objTable;
+			type( "Vuelves a soltar el pañuelo sobre la mesa." );
+			type( "La inconsciencia te invade casi al instante." );
+			player.putToSleep();
+
+			rtrue;
+
+		Push, Pull:
+			type( "Tratas de mover el pañuelo, pero finalmente
+				decides concentrar tus esfuerzos en la botella."
+			);
+
+			<<Push objBottle>>;
+
+		Take:
+			if ( ~~player.isNearTable() ) {
+				player.think( "Demasiado lejos de la mesa..." );
+				rtrue;
+			}
+
+			type(  "Aunque la mordaza te limita muchísimo,
+				coges el pañuelo con la parte exterior de tus labios.
+				¡Te sientes victorioso!." );
+	],
+;
+Thing objGlass "vaso de cristal" objTable
+with
+	name 'vaso' 'agua' 'vacio',
+	description "Un vaso de cristal que no posee ninguna característica fuera de lo común.",
+	before [;
+		Drink:
+			player.think( "No es posible, al menos no directamente." );
+			rtrue;
+		Attack, Empty, Push, Pull:
+			if ( ~~player.isNearTable() )  {
+				player.think( "¡Debería estar más cerca de la mesa!" );
+				rtrue;
+			}
+
+			type( "Das pequeños golpes con la nariz en el vaso.
+				Sinceramente, no sabes en qué puede beneficiarte eso."
+			);
+			player.think( "No seré capaz de echar agua en el vaso." );
+			"Debe haber alguna manera de ser capaz de beber. Alguna forma.";
+	],
+;
+
+Thing objBottle "botella verde" objTable
+private
+	nearClothing false,
+	empty false,
+with
+	name 'botella' 'agua',
+	description [;
+		print "Una botella verdosa, ";
+		if ( ~~self.isEmpty() )
+			print "llena de agua";
+		else	print "vacía";
+
+		print ". No tiene tapón.^";
+		rtrue;
+	],
+	isNearClothing [;
+		return self.nearClothing;
+	],
+	setNearClothing [ near;
+		if ( near == Nothing ) {
+			near = true;
+		}
+
+		self.nearClothing = near;
+	],
+	isEmpty [;
+		return self.empty;
+	],
+	setEmpty [;
+		self.empty = true;
+	],
+	before [;
+		Drink:
+			player.think( "No es posible, al menos no directamente." );
+			rtrue;
+		Attack, Empty, Push, Pull:
+			if ( ~~player.isNearTable() )  {
+				player.think( "¡Debería estar más cerca de la mesa!" );
+				rtrue;
+			}
+
+			if ( ( self notin objTable )
+			  || ( objHandkerchief notin objTable ) )
+			{
+				player.think( "No tiene sentido hacer eso." );
+				rtrue;
+			}
+
+			if ( ~~self.isNearClothing() ) {
+				self.setNearClothing();
+				type( "Das pequeños golpes con tu nariz
+					hasta que la botella y el pañuelo están
+					alineados"
+				);
+				rtrue;
+			} else {
+				if ( self.isEmpty() ) {
+					player.think( "No hay nada más que hacer." );
+					rtrue;
+				}
+
+				type( "La botella cae sobre la mesa,
+					derramando su contenido sobre el
+					pañuelo, ahora empapado."
+				);
+				self.setEmpty();
+				objHandkerchief.setWet();
+				rtrue;
+			}
+	],
+has female;
+
+Thing objCorpse "cadáver" limbo
+private
+	devoured false,
+with
+	name 'cadaver' 'cuerpo' 'muerto' 'interrogador' 'smith',
+	description [;
+		if ( self.isDevoured() )
+			"El cadáver semidevorado de lo que una vez fue tu interrogador.
+				Sangriento, y, en general, nauseabundo, casi cubierto
+				por las ratas.";
+		else	"El cadáver del agente encargado de tu interrogatorio.
+				Se está poniendo cada vez más pálido y azul.";
+	],
+	isDevoured [;
+		return self.devoured;
+	],
+	setDevoured [;
+		self.devoured = true;
+	],
+	before [;
+		Take:
+			print "Te paras a pensar sobre ello.^";
+			self.think( "No tiene ningún sentido." );
+			wait();
+			"No. Realmente no lo tiene.";
+		Fall:
+			if ( ~~self.isDevoured() ) {
+				player.think( "Bueno, sí, podría hacerlo, ¿pero para qué?" );
+				rtrue;
+			}
+
+			type( "Columpias tu silla, hasta que consigues hacerte caer sobre el cadáver." );
+			type( "Es un impacto más o menos duro, aunque la carne asquerosamente ablandada amortigua la caída." );
+			type( "Como habías previsto, las ratas,
+					que estaban masticando la carne del cadáver, empiezan a mordisquear
+					las cuerdas que suejtan tus manos.
+					Esperas que esto vaya a funcionar. Las ratas muerden tus
+					manos y parte de la espalda
+					también, pero decides esperar y aguantar pacientemente."
+			);
+
+
+			player.think( "Bueno, tampoco es que tenga muchas más opciones." );
+			wait();
+			type( "Las ratas muerden tus manos continuamente. Es doloroso." );
+			wait();
+			wait();
+			type( "Finalmente, te las arreglas para soltarte una mano, luego la otra. Te deshaces de la mordaza,
+					y de todas las demás ataduras.
+					Te pones de pie, y gritas, liberando así la rabia y
+					la frustración sufridas, y guardadas durante
+					largo tiempo. Si no largo, desde luego, intenso."
+			);
+			type( "Una alegría irreprimible te invade. ¡Estás vivo!.
+					Ahora sí, el sonido de tus carcajadas hace eco en todo el sótano." );
+			type( "Piensas durante un momento sobre sentarte en la silla de nuevo; finalmente,
+					descartas la idea con un gruñido, coges la silla y la lanzas contra la pared
+					trasera. Repentinamente, estás furioso, y entonces otra vez feliz,
+					y ambos sentimientos se
+					entremezclan creando una combinación explosiva.
+					En la extenuación, la ira abandona el combate, y sólo puedes sentir felicidad plena." );
+			type( "Toda tu energía se agota completamente. Ahora te sientes completamente calmado,
+					y sólo eres capaz de subirte a la mesa y recostarte, tratar de recuperar el aliento."
+			);
+
+			deadflag = 2;
+			end();
+	],
+has transparent;
+
+! [Actually this room and the following ones are just scenery for background]
+Room locHill "Colina"
+with
+	time_left 5,
+	time_out [;
+		player.setNowSpeaking();
+		doctor.conversation();
+		startTimer( Doctor, 5 );
+		rtrue;
+	],
+	description [;
+		viewImageCenter( picPlane );
+		print "^^Al pie de la colina en realidad. Dos soldados británicos están situados
+				al lado de tu avión; uno podría decir que están esperando a que alguien
+				tome una foto. Alguna gente, probablemente de algún pueblo cercano,
+				se está reuniendo en derredor. Parecen realmente enfadados: una
+				barrera de soldados los mantiene oportunamente alejados.
+				Alguien que adivinas es médico, se está ocupando de ti,
+				mientras un oficial espera pacientemente a que termine.^"
+		;
+		rtrue;
+	],
+	cant_go [;
+		player.think( "Nnn. No puedo ni levantarme. El doctor está examinándome." );
+	],
+;
+
+SceneryThing falseHill "Colina" locHill
+with
+	name_f 'pie' 'colina' 'hierba' 'pradera',
+	name_m 'arbol' 'prado',
+	name_mp 'arboles',
+	description [;
+		<<look>>;
+	],
+	before [;
+		GetOff:
+			<<Exit>>;
+		Enter:
+			<<Go n_obj>>;
+	],
+;
+
+SceneryThing objPlane "avión" locHill
+with
+	name 'avion' 'aeroplano' 'caza' 'bf' '109' 'Messerschmitt',
+	description [;
+		player.think( "Qué triste. No parece que pueda volver a volar..." );
+		rtrue;
+	],
+	before [;
+		Enter:
+			<<Go n_obj>>;
+	],
+;
+
+Room locTruckBack "Parte trasera del camión"
+with
+	time_left 2,
+	time_out [;
+		playSound( SMW.chan1, sndTruckBrakes, 1, SMW_VOLUME_NORMAL );
+		type( "El viaje llega a su final..." );
+		SilenceAll();
+
+		clock.setClock( 14, 37 );
+		playerTo( locHut, 2 );
+		type( "Parece que habéis llegado por fin al final de la ascensión.
+			No te sientes especialmente aliviado por el final del viaje."
+		);
+		type( "Los guardias te bajan del camión, y te meten en la cabaña." );
+		type (  "Escaleras abajo, la oscuridad parece intimidante. No sabes
+				qué estás haciendo aquí, y, especialmente, no sabes
+				qué es lo que esperan de ti."
+		);
+
+		playerTo( locBasement, 2 );
+		rtrue;
+	],
+	description [;
+		viewImageCenter( picRoad );
+                playSound( SMW.chan1, sndTruck, -1, SMW_VOLUME_LOW );
+
+		print "^No hay demasiado que contar. La fría ladera de la montaña puede verse
+				ocasionalmente a través de la abertura trasera.
+				En realidad, el paisaje
+				más habitual es lo que se ve de la carretera,
+				con sendos montones de nieve acumulada
+				en cada cuneta. Dos soldados guardan la salida del camión, mientras
+				tú ocupas el lugar más próximo a la cabina, de la que no puedes ver
+				nada. El poderoso motor del camión ruge montaña arriba, quejándose
+				ocasionalmente del frío y la nieve con roncos tosidos intermitentes.";
+		rtrue;
+	],
+	changeScene [;
+		type( "Unos soldados te ayudan a levantarte, mientras otros te atan las manos a la espalda." );
+		type( "Entonces, aparece un camión, y te ayudan a meterte en la parte de atrás.
+			 Empieza a moverse y toma una carretera cercana. Muy pronto, tanto la colina, como
+			 el pueblo que se adivinaba en lontananza quedan muy atrás."
+		);
+		type( "Después de un tiempo considerable, acelera en lo que parece ser
+				una carretera en ascenso constante."
+		);
+
+		playerTo( self, 2 );
+		startTimer( self, 2 );
+
+		player.setTied();
+		remove soldiers;
+		remove doctor;
+		remove crowd;
+
+		rtrue;
+	],
+	cant_go [;
+		player.think( "No creo que me dejen ir a ninguna parte." );
+	],
+;
+
+SceneryThing falseTruck "camión" locTruckBack
+with
+	name 'camion',
+	name_f 'trasera' 'cabina',
+	description [;
+		<<look>>;
+	],
+	before [;
+		GetOff, Enter, Jump, JumpOver:
+			<<Exit>>;
+	],
+;
+
+SceneryThing falseRoad "carretera" locTruckBack
+with
+	name 'carretera' 'pista' 'camino',
+	description [;
+		<<look>>;
+	],
+	before [;
+	        Enter, Jump, JumpOver:
+	                <<Exit>>;
+	],
+;
+
+SequentialMessages guardsMessages
+with
+	messages
+		"Las ruidosas carcajadas de los soldados llegan a ti desde el exterior."
+		"Oyes a los guardias hablando entre sí ahí fuera, aunque no puedes
+			distinguir la conversación."
+		"La conversación entre los guardias se convierte en un murmullo."
+;
+
+Character guards "guardias" locTruckBack
+with
+	initial "Dos soldados te vigilan estrechamente.",
+	time_left 50,
+	time_out [;
+		type( "Después de un largo momento de silencio sepulcral,
+				oyes lo que adivinas es la puerta de un camión
+				cerrándose a lo lejos."
+		);
+		type( "El motor arranca de nuevo y acelera monte abajo." );
+		type( "Tratas desesperadamente de gritar, si bien no puedes más que emitir gruñidos." );
+		type( "En cualquier caso, hace ya tiempo que el camión está demasiado lejos." );
+		type( "Te encuentras abandonado en el medio de ninguna parte. Solo. Atado. Indefenso." );
+		type( "Para ser exacto, solo no estás: el cadáver tendrá que pasar como compañero.." );
+		player.think( "Eso no me consuela nada." );
+
+		remove guards;
+
+		rtrue;
+	],
+	name 'guardia' 'guardias' 'soldado' 'soldados' 'hombre' 'hombres',
+	description "Están callados y no parecen especialmente comunicativos. O al menos, eso es lo que parece.",
+	before [;
+		Examine:
+			rfalse;
+		Attack:
+			player.think( "Ja. Ernst, piensas demasiado en luchar cuando ni siquiera estás en condiciones." );
+			rtrue;
+		default:
+			self.say( "Cállate y mantente en calma. Llegaremos en poco tiempo." );
+			rtrue;
+	],
+	daemon [;
+		if ( self in locHut ) {
+			if ( ( turns % 2 ) == 0 ) {
+				type( guardsMessages.getNextMessage() );
+			}
+		}
+	],
+has pluralname;
+
+Room locHut "Cabaña en medio de ninguna parte"
+with
+	description [;
+		viewImageCenter( picHut );
+		"Este es, defnitivamente, el lugar más remoto en el que puedes esperar ser encontrado.
+		  En medio de un collado, sólo una pequeña carretera baja de la sierra.";
+	],
+	n_to locElevation,
+;
+
+Room locElevation "Elevación sobre el valle"
+with
+	description [;
+		viewImageCenter( picClouds );
+		"El sol se está poniendo. La vista es maravillosa, indescriptible.
+			Un mar de nubes se extiende bajo tus pies hasta el horizonte.
+			El valle se estira desde la elevación hasta... algún lugar invisble
+			bajo las nubes.
+			Los árboles componen una pintoresca mezcla de verde y blanco,
+			cubriendo todas las montañas que te rodean, coronados por retazos
+			de niebla.";
+	],
+	s_to locHut,
+	cant_go [;
+		player.think( "No debería ir a ninguna otra parte, este es el final del juego." );
+		rtrue;
+	],
+;
+
+
+! ================= Characters ===============
+
+Character Ernst limbo
+private
+	nowSpeaking false,
+	tied false,
+	nearTable false,
+	hydrated false,
+	timesTriedToSleep 0,
+with
+	name 'Ernst' 'Poschenrieder',
+	short_name  "Ernst Poschenrieder",
+	description "Magullado, pero en buena forma.",
+	headerForThinking [;
+		print "~";
+		rtrue;
+	],
+	isHydrated [;
+		return self.hydrated;
+	],
+	setHydrated [;
+		self.hydrated = true;
+	],
+	isNowSpeaking [;
+		return self.nowSpeaking;
+	],
+	setNowSpeaking [;
+		self.nowSpeaking = true;
+	],
+	isTied [;
+		return self.tied;
+	],
+	setTied [x next;
+		x = child( self );
+		while ( x ~= Nothing ) {
+			next = sibling( x );
+			if ( ~~( x ofclass SceneryThing ) ) {
+				if ( x hasnt worn ) {
+					print "Te han quitado ", (el) x, ". ";
+					move x to limbo;
+				}
+			}
+
+			x = next;
+		}
+
+		self.tied = true;
+		move objRopes to player;
+	],
+
+	isNearTable[;
+		return self.nearTable;
+	],
+	setNearTable [;
+		self.nearTable = true;
+	],
+	conversation [;
+		player.think( "Es mala cosa pretender hablar conmigo mismo..." );
+		rtrue;
+	],
+	die [;
+		type( "Lloras. Estás solo. No hay salvación. No hay salida. No habrá equipo de rescate." );
+		type( "Es solo cuestión de tiempo." );
+
+		deadflag = 1;
+	],
+	react_before [;
+		Swing:
+			if ( noun == self
+			  && second ~= Nothing )
+			{
+				<<Swing second>>;
+			}
+			else
+			if ( noun == self
+			  && second == Nothing )
+			{
+				<<Swing>>;
+			}
+		Attack:
+			if ( self in locBasement
+			  && self.isTied() )
+			{
+				<<push noun second>>;
+			}
+		Enter:
+			if ( self in locBasement
+			  && player.isTied() )
+			{
+				if ( noun ~= objTable ) {
+					player.think( "No puedo ir a ninguna parte" );
+					rtrue;
+				}
+			}
+		Pray:
+			"Ojalá fuera tan sencillo. Ojalá.";
+		Smell:
+			"Todo huele mal. ¿Eres tú...?";
+		Think:
+			if ( ~~player.isTied() )
+				"Pensar... por ahora todo es muy confuso.";
+			else	"Tratas de hacerlo, aunque sea complicado. Sabes que tienes que salir de aquí...
+				¡Debes sobrevivir!";
+		Disrobe, Go, Drop, Search:
+			if ( self.isTied() ) {
+				"Para poder hacer eso, sería necesario librarse
+				 de las ataduras primero.";
+			}
+			else
+			if ( action == ##Search ) {
+				"No tiene sentido.";
+			}
+		Jump:
+			if ( location == locTruckBack ) {
+				player.think( "Sería fantástico. Pero estoy atado,
+							y los guardias bloquean la única salida.
+							   Además, todavía no estoy recuperado."
+				);
+				rtrue;
+			}
+			else
+			if ( location ~= locBasement ) {
+				player.think( "Esa es una ocurrencia simplemente estúpida,
+							teniendo en cuenta la situación."
+				);
+				rtrue;
+			}
+
+			if ( self.isNearTable() ) {
+				player.think( "No puedo acercarme más a la mesa.
+							Además, por ahora no me atrevo a saltar hacia atrás.
+							Si me caigo, podría quedar en una situación
+							aún peor." );
+				rtrue;
+			}
+
+			type( "Con gran esfuerzo, sacudes tu cuerpo de forma extraña tratando de saltar.
+					Tratas de simular el movimiento del salto, consiguiendo
+					realmente avanzar hacia delante.
+					Alcanzas la mesa, y ahora el cadáver está a tu derecha,
+					ligeramente tras de ti."
+			);
+			player.think( "Puede que esto no me lleve a ninguna parte, pero desde luego
+						es mucho mejor que no hacer nada."
+			);
+			self.setNearTable();
+			rtrue;
+		Tell:
+			if ( ~~self.isNowSpeaking() ) {
+				player.think( "No puedo pensar claramente... estoy confuso... no puedo hablar..." );
+				rtrue;
+			}
+
+		Take:
+			if ( self.isTied() ) {
+				if ( noun ~= objHandkerchief ) {
+					player.think( "Estoy atado... ¡no me puedo mover, menos todavía coger cosas!" );
+					rtrue;
+				}
+			}
+
+		Touch, Kiss:
+			if ( self.isTied() ) {
+				player.think( "Nah... ¡Estoy atado, por el amor de Dios!" );
+				rtrue;
+			}
+
+		Push, Pull, ThrowAt:
+			if ( ~~self.isTied() ) {
+				rfalse;
+			}
+
+			if ( noun ~= objBottle
+			  && noun ~= objHandkerchief
+			  && noun ~= objGlass
+			  && noun ~= objChair )
+			{
+				player.think( "¡Imposible!" );
+				rtrue;
+			}
+
+		Examine:
+			if ( noun == objWatch
+			  && self.isTied() )
+			{
+				player.think( "El reloj está en mi mano izquierda, atada a la espalda." );
+				rtrue;
+			}
+
+		Sleep:
+			if ( location == locBasement ) {
+				return self.sleep();
+			}
+
+		Exit:
+			if ( location == locBasement ) {
+				player.think( "Desearía que fuera tan sencillo. Sin embargo, no puedo moverme." );
+				type( "Tratas de estirar las cuerdas con todas tus fuerzas, pero es imposible." );
+				rtrue;
+			}
+			else
+			if ( location == locHill ) {
+				"El doctor te está examinando. Mejor esperar.";
+			}
+			else
+			if ( location == locTruckBack ) {
+				"Ponerse en pie sería probablemente entendido
+					como el comienzo de algún tipo de acción violenta
+					por tu parte. Los guardias están mejor preparados, y
+					en mejor forma que tú. Este no es el momento.";
+			}
+
+		Fall:
+			if ( location ~= locBasement ) {
+				rfalse;
+			}
+
+			if ( noun == Nothing
+			 && objCorpse.isDevoured() )
+			{
+				<<Fall objCorpse>>;
+			}
+	],
+	sleep [;
+		if ( self.timesTriedToSleep == 0 ) {
+			player.think( "Dios, realmente podría echarme una pequeña siesta. Una vez más, y caigo." );
+			++( self.timesTriedToSleep );
+			rtrue;
+		}
+
+		return self.putToSleep();
+	],
+	putToSleep [;
+		! Prevent some events to misbehave
+		stopTimer( guards );
+		remove guards;
+
+		if ( rats notin locBasement ) {
+			move rats to locBasement;
+		}
+
+		self.timesTriedToSleep = 0;
+
+		! Now, sleep
+		if ( locBasement.getDay() == 0 )
+				type( "Te sientes adormilado. Cabeceas, varias veces,
+				rebotando tu cabeza contra
+				tu pecho. Luchas contra ello, una, dos, tres veces, y,
+				finalmente, caes rendido." );
+		else	type( "El agotamiento te invade. Demasiado cansado, demasiado fuerte
+					como para luchar contra ello. Caes inconsciente, dormido."
+		);
+
+		locBasement.passOneDay();
+
+		rtrue;
+	],
+;
+
+SceneryThing miembros "miembros"
+with
+	found_in [;
+		rtrue;
+	],
+	name_fp 'piernas' 'manos',
+	name_mp 'brazos' 'pies' 'miembros',
+	name_f  'pierna' 'mano' 'boca',
+	name_m  'brazo' 'pie' 'miembro',
+	description [;
+		if ( player.isTied() )
+			"Tus miembros están algo blancos por la fuerza
+			con la que te atrapan tus ligaduras";
+		else 	"No observas nada anormal.";
+
+	],
+	react_before [;
+		Pull, Push:
+			if ( noun == self ) {
+				if ( player.isTied() )
+				{
+					<<Drop objRopes>>;
+				} else 	"Sí, parece que puedes mover tus miembros perfectamente.";
+			}
+		Take, Wear, Drop, Disrobe:
+			if ( noun == self ) {
+				"No tiene sentido.";
+			}
+	],
+has worn concealed pluralname;
+
+Thing objWatch "reloj" ernst
+with
+	name 'reloj' 'muneca' 'omega',
+	description [;
+		print "Tu ", (s_emph) "reloj omega", ", indica: ";
+		clock.print();
+		print ".^";
+		rtrue;
+	],
+has worn;
+
+Thing objLeatherJacket "chaqueta de cuero" ernst
+with
+	name 'chaqueta' 'cazadora' 'cuero',
+	description "La chaqueta reglamentaria para los pilotos de la Luftwaffe.",
+	before [;
+		Drop, Disrobe:
+			if ( player.isTied() ) {
+				"Atado, es imposible...";
+			}
+	],
+has worn female;
+
+Thing objRopes "cuerdas" limbo
+with
+	name_f 'cuerda' 'ligadura' 'mordaza',
+	name_fp 'cuerdas' 'ligaduras',
+	description "Estas firmemente amordazado, además de atado a la silla.",
+	before [;
+		Cut, Rub:
+			"Las cuerdas son demasiado fuertes, y ",
+			(el) second, " no tiene suficiente filo. No funcionará.";
+		Push, Pull, Take, Drop, Attack, Disrobe:
+			"Desearías poder hacerlo, pero estás firmemente
+				atado y amordazado, no puedes mover un dedo.";
+	],
+has worn pluralname female;
+
+Character Doctor locHill
+with
+	time_left 5,
+	name 'doctor' 'medico',
+	short_name  "doctor",
+	description "De cuarenta y pico, gran bigote, su pelo está empezando a ponerse gris.
+				Sería probablemente difícil encontrar a alguien con apariencia más inglesa.
+				Es amable contigo, algo que de alguna forma no te esperabas.",
+	time_out [;
+		self.status++;
+		self.conversation();
+		rtrue;
+	],
+	conversation [;
+		if ( self.status == 0 ) {
+			self.say( "Ahora está consciente." );
+			self.say( "¡Eh, hijo! ¿Puedes oirme?" );
+			player.say( "... Ja, ja..." );
+			self.say( "¿Entiendes lo que digo?" );
+			player.say( "Ja..." );
+			player.say( "Sí... Puedo entenderle." );
+			soldiers.sayAsOfficer( "¡Vaya!... El alemán bastardo habla inglés..." );
+			self.say( "Voy a examinarte, recibiste un fuerte golpe en la espalda. Quédate quieto, por favor." );
+
+			self.status++;
+		}
+		else
+		if ( self.status == 1 ) {
+			self.say( "Tranquilo, tranquilo... déjame terminar de examinarte. No trates de hablar." );
+		}
+		else {
+			type( "De repente, el doctor se levanta y empieza a hablarte." );
+			self.say( "Bien, hijo. Recibiste un fuerte impacto, pero todo está en su sitio.
+					No hay huesos rotos, ni heridas graves, excepto algunas
+					magulladuras."
+			);
+
+			type( "El oficial se vuelve hacia ti." );
+			soldiers.sayAsOfficer( "Bien. Ahora podemos llevarnos al ~caballero~
+					a las instalaciones para interrogatorios."
+			);
+			player.think( "Puedes apostar que eso de ~caballero~ no ha sonado nada bien." );
+			type( "El oficial hace una señal, y dos soldados salen corriendo a alguna parte." );
+			locTruckBack.changeScene();
+			rtrue;
+		}
+	],
+	before [;
+		Attack:
+			player.think( "Mmm... no. No voy a hacer eso." );
+			rtrue;
+	],
+;
+
+SequentialMessages crowdShouts
+with
+	messages
+		"¡Es el enemigo, matadlo!"
+		"¡Nos ha disparado! ¡Deberíamos colgarle!"
+		"¡Dejad que nos encarguemos nosotros!"
+		"¡Maldito alemán!"
+;
+
+Character Crowd locHill
+with
+	name 'multitud' 'gente' 'vecinos' 'paisanos' 'grupo' 'picas' 'horcas',
+	short_name  "multitud",
+	initial "Una multitud de enfadados vecinos te rodea.",
+	description "Esta gente se está volviendo más violenta a cada momento.
+				Te apuntan ferozmente con picas y horcas.",
+	conversation [;
+		player.think( "Mmm... Están realmente enfadados. Probablemente me tienen miedo.
+					Mejor no decir nada."
+		);
+
+		rtrue;
+	],
+	before [;
+		Attack:
+			<<Attack soldiers>>;
+	],
+	daemon [;
+		if ( location == locHill ) {
+			if ( ( turns % 2 ) == 0 ) {
+				self.say( crowdShouts.getNextMessage() );
+			}
+		}
+	],
+has female;
+
+Character Soldiers locHill
+private
+	spoken false,
+with
+	name 'soldados' 'soldado' 'guardias' 'guardia' 'oficial' 'oficiales',
+	name_f 'pareja',
+	short_name  "soldados",
+	description "Un oficial está de pie al lado del doctor. Les está dando órdenes a un grupo de soldados.
+						 Una pareja de soldados guarda los restos del avión, mientras
+						 los demás tratan de calmar a la multitud.",
+	sayAsOfficer [ msg;
+		self.short_name = "oficial";
+		give self ~pluralname;
+		self.say( msg );
+		self.short_name = "soldados";
+		give self pluralname;
+	],
+	conversation [;
+		if ( ~~self.spoken ) {
+			player.say( "Mi nombre es Poschenrieder, Ernst. Soy... eh... cabo de la Luftwaffe..." );
+			type( "El que -adivinas- es el oficial al mando se vuelve hacia ti, un tanto enfadado, según parece." );
+			self.sayAsOfficer( "¡Cállese! Tendrá tiempo más que suficiente para hablar." );
+			type( "El médico se vuelve hacia el oficial." );
+			doctor.say( "Bien, bien, déjeme hacer mi trabajo, ¿de acuerdo?" );
+			type( "El oficial se queda mirándole, para finalmente volverse a ayudar a calmar
+					a la gente. El buen médico también mira enfadado, pero en este caso, hacia ti,
+					hasta estar seguro que has recibido el mensaje. A continuación, sigue
+					examinándote.^Sacudes la cabeza, afirmativamente, y encoges
+					los hombros."
+			);
+
+			self.spoken = true;
+		}
+		player.think( "Definitivamente, es mucho mejor no decir nada." );
+		rtrue;
+	],
+	before [;
+		Attack:
+			player.think( "Sí, una idea genial. Siempre y cuando busque que me maten." );
+			"Sacudes la cabeza, como si intentaras quitarte esas ideas de la cabeza.";
+	],
+has pluralname;
+
+SequentialMessages ratsMsgs
+with
+	messages
+		"El chillido de una rata te alcanza desde las profundidades de la cabaña,
+			por encima del ruido del viento."
+		"Las ratas parecen jugar la una con la otra bajo las escaleras."
+		"Una rata se mantiene sobre sus patas traseras, oliendo alguna cosa en el aire."
+		"Un par de ratas se acercan al cadáver y comienzan a masticar la carne muerta.
+			Un momento después, parecen perder el interés y se alejan."
+;
+
+SequentialMessages ratsMsgs2
+with
+	messages
+		"Un grupo de ratas está cerca del cadáver, comiendo de entre las costillas."
+		"El ruido de una pelea entre ratas se alza de entre los restos del cadáver."
+		"Varias ratas parecen jugar entre ellas con un trozo de carne."
+		"Una rata se alza sobre los cuartos traseros, tratando de distinguir algún olor.
+			Después, la rata corre a reunirse con el resto de ratas para seguir comiéndose el
+			cadáver."
+		"Algunas ratas se encuentran cerca del cuerpo, masticando las mejillas del cadáver."
+		"Las ratas juegan con un globo ocular."
+;
+
+Character rats "ratas" limbo
+with
+	name 'ratas' 'ratones' 'raton' 'rata',
+	description [;
+		print "Asquerosos animales.";
+
+		if ( locBasement.getDay() > 0 ) {
+			print " Cubren el cuerpo, buscando un hueco en el que poder hincarle el diente.
+					Es realmente muy desagradable.";
+		}
+
+		print "^";
+		rtrue;
+	],
+	conversation [;
+		player.think( "Esto es raro, aún teniendo en cuenta dónde me he metido." );
+	],
+	before [;
+		Attack:
+			"¿Cómo?";
+		Fall:
+			<<Fall objCorpse>>;
+	],
+	daemon [;
+		if ( self in location ) {
+			if ( ( turns % 5 ) == 0 ) {
+				if ( objCorpse.isDevoured() )
+					type( ratsMsgs2.getNextMessage() );
+				else	type( ratsMsgs.getNextMessage() );
+			}
+		}
+	],
+has pluralname female;
+
+Character questioner limbo
+with
+	short_name "interrogador",
+	name 'interrogador' 'smith' 'doctor' 'inquisidor' 'entrevistador',
+	description "Un hombre anciano y delgado cuyos ojos brillantes se mueven nerviosamente,
+				barbilla afilada, aparentemente nervioso, y extrañamente pálido.
+				Por alguna razón, no parece de fiar.",
+	conversation [;
+		if ( self.status == 0 ) {
+			self.say( "Bien, bien bien, ¿qué tenemos aquí?" );
+			type( "El anciano interrogador limpia el sudor de su frente con un pañuelo,
+					Te fijas en que está sudando, lo cual es extraño, dada la temperatura ambiente.
+					También parece ponerse más pálido y macilento a cada segundo."
+			);
+			self.say( "Cualquier diría que parece hemos atrapado a un ratoncito en nuestro
+					pequeño país, ¿no es cierto?
+					Quizás el pequeño ratoncito nos hable de los planes de Alemania
+					para invadir Inglaterra."
+			);
+			type( "No estás realmente seguro de si te está tomando el pelo o no,
+					pero, teniendo en cuenta que estás amordazado, tampoco
+					es que tengas muchas opciones de aclararlo."
+			);
+			player.think( "No le podría decir nada, aunque quisiera." );
+			type( "Como no puedes hacer nada, simplemente te quedas mirándole. Te das cuenta
+					de que sólo estaba buscando algún tipo de efecto teatral, que en realidad
+					aquel hombre no esperaba ninguna respuesta. Sólo entonces te das cuenta de
+					lo asustado que estás."
+			);
+			self.say( "Bueno..." );
+			type( "Hace una pausa, descansando su mano, con la palma abierta, sobre el maletín.
+					Probablemente, se trata de otro efecto dramático, esta vez más pulido."
+			);
+			self.say( "Estamos buscando cierta información, y creemos que precisamente tú,
+					podrías ayudarnos. Incluso si no quieres hacerlo."
+			);
+			type( "Palmea entonces la cubierta del maletín dos o tres veces." );
+			type( "Una fría sensación, como una pequeña explosión, recorre tu espina dorsal." );
+			player.think( "Vale, chicos. Estoy muerto de miedo. Enhorabuena. Lo habéis conseguido." );
+			self.say( "Pero... como he podido ser tan descortés?" );
+			self.say( "Permítame que me presente. Mi nombre es Dr. Smith." );
+			player.think( "Eso no me tranquiliza." );
+			self.toProperName( "Dr. Smith" );
+			self.say( "Sí, he puesto dos o tres cosas un poco peor de lo que son,
+					¿no es cierto? Sólo se trata de responder las preguntas que te haga. Eso es todo."
+			);
+			type( "Te sientes aliviado." );
+			type( "Llena un vaso de agua y te lo tiende. Entonces sonríe de forma forzada,
+					como si repentinamente hubiera recordado algo embarazoso,
+					y deja el vaso momentáneamente encima de la mesa."
+			);
+			type( "El Dr. Smith te mueve un poco la mordaza, de manera que puede verter un poco
+					de agua en tu boca. Te sientes agradecido por un momento, pero enseguida,
+					sin embargo, te das cuenta de que no es agua, o al menos se trata de agua
+					mezclada con algo más."
+			);
+			player.think( "Esto es fantástico. Estoy jugando a su ritmo, dejándome vencer totalmente." );
+			type( "Aunque estás concentrado en el personaje frente a ti, algún rincón de tu cerebro es
+					aún capaz de registrar que los guardias han abandonado la cabaña, y
+					están hablando fuera, aunque no puedes distinguir lo que dicen."
+			);
+			type( "El futuro inquisidor sonríe de manera ladina, consciente de su triunfo." );
+			player.think( "Me siento... mareado, de alguna forma... relajado. Qué raro." );
+			self.say( "Y estamos a punto de empezar, amigo mío, nuestro pequeño juego.
+					Puede llevar días, o meses, no nos importa. Nosotros..."
+			);
+			type( "La pálida cara del hombre parece sorprendida ahora." );
+			self.say( "Nosotros..." );
+			type( "Entonces aprieta frenéticamente el borde de la mesa,
+					como queriendo demostrar un dolor repentino."
+			);
+			player.think( "¿Pero qué...?" );
+			type( "Los ancianos ojos te contemplan abiertos de par en par, mirándote fijamente,
+					aunque te das cuenta de que no te están viendo."
+			);
+			type( "Ahora está realmente pálido, casi blanco,
+					Sus labios mostrando por momentos un intenso color azul."
+			);
+			type( "Cae al suelo." );
+			type( "Por fin, se rinde, y yace inmóvil. Sus ojos están mirando ahora, sospechas, a un punto mucho más lejano
+					de donde os encontrais ambos. Su boca aún está abierta, pero estás bastante seguro
+					de que no está respirando en absoluto. Está muerto."
+			);
+			player.think( "Pero... ¿qué está pasando? ¿Acaso esto es parte del interrogatorio?" );
+			type( "Eres plenamente consciente de tu estupidez apenas unos
+				momentos después de que los interrogantes hagan
+				eco en tu conciencia."
+			);
+			player.think( "Está muerto. Esto es real. ¡Y estoy atado aquí abajo!" );
+
+			move questioner to limbo;
+			move objCorpse to location;
+			move objWatchQuestioner to location;
+			wait();
+		}
+	],
+has transparent;
+
+Thing objWatchQuestioner "reloj" questioner
+with
+	name 'reloj' 'muñeca' 'pinchbeck',
+	description [;
+		print "Su reloj ", (s_emph) "pinchbeck", ". Muy bonito y valioso. Marca ";
+		clock.print();
+		print ".^";
+		rtrue;
+	],
+has ;
+
+! ================= Grammar ===============
+[ helpSub;
+    print "^Las siguientes órdenes son básicas y pueden encontrarse en cualquier otro
+		relato interactivo. Algunas han sido reducidas a una o dos letras.
+		El jugador siempre puede probar otras órdenes.^^"
+    ;
+    s_fixed();
+    print "^
+     ayuda                   -   Esta ayuda.^
+	 (c)oge x                -   Coges el objeto x^
+	 (d)eja x                  -   Dejas el objeto x^
+     (ex)amina y             -   Describe el objeto o personaje y.^
+     examiname       	       -   Describe tu aspecto y tu misión.^
+     hablar con y            -   Hablar con y, si está presente.^
+     ^^"
+    ;
+    s_normal();
+    print (s_underline) "By Baltasar.", (s_normal)
+    "^^
+      Send me your comments to: baltasarq@@64yahoo.es
+      ^^
+      Eres ", (s_underline) player.short_name,
+      ", piloto de la Luftwaffe. Una escaramuza con la RAF te puso en territorio británico.
+	Alcanzado, hiciste lo que pudiste para hacer aterrizar tu avión.^
+	Estás... ";
+    <<Examine player>>;
+];
+
+[ creditsSub;
+	print (s_underline) "Survive", (s_fixed) " es un relato interactivo creado durante  diciembre de 2009 y enero de 2010.
+				Fue creado para la competición en inglés de juegos ~Casual~, patrocinado por jayisgames.com.
+				En Junio y Julio de 2010 fue traducido y adaptado al español como ", (s_underline) "Sobrevive";
+	print (s_fixed) ". Fue escrito usando Scite de Neil Hodgson para la edición, e Inform 6 de Graham Nelson para la
+				compilación a Glulx. Otras herramientas utilizadas fueron Gargoyle, Babble y bresc.
+				Son, simplemente, las mejores herramientas para mi.^^"
+	;
+	print (s_underline) "por Baltasar.", (s_normal)
+		"^^
+		  Envíame tus comentarios a: baltasarq@@64yahoo.es
+		  ^^"
+	;
+];
+
+SequentialMessages beforeCryMsgs
+with
+	messages
+		"Te sientes triste, y después rabioso. Finalmente, te sientes miserable."
+		"Necesitas encontrarte bien; todo esto es demasiado extraño y confuso. No es justo. Pero debes ser justo."
+		"No, no. Esto va a tener un buen final. Un final feliz. Debes sobrevivir. Debes hacerlo."
+		"Esto es raro y desesperante. La agonía comienza a invadirte, para sentirte, paradójicamente, vacío."
+		""
+;
+
+SequentialMessages cryMsgs
+with
+	messages
+		"Tratas de refrenarte, pero no puedes hacerlo por más tiempo."
+		"Sientes que has sido derrotado. No puedes soportarlo por más tiempo. Lloras, cayendo tus lágrimas cual gruesas gotas sobre el suelo."
+		"Te permites a ti mismo un momento para llorar. Esperas que este momento de descarga de tensión te permita ver las cosas más claras, dentro de un rato."
+		"Lloras sumido en la desesperación."
+;
+
+[ crySub;
+	if ( location ~= locBasement ) {
+		"Las cosas, por el momento, no están tan mal.";
+	}
+
+	if ( beforeCryMsgs.getCurrentMessageNumber() < ( beforeCryMsgs.getNumberOfMessages() - 1 ) ) {
+		type( beforeCryMsgs.getNextMessage() );
+	} else {
+		type( CryMsgs.getNextMessage() );
+	}
+
+	rtrue;
+];
+
+[ magicSub;
+	"Recitar palabras supuestamente mágicas no salvarán tu vida.";
+];
+
+[ fallSub;
+	"Así no conseguirás nada.";
+];
+
+[ shoutSub;
+	if ( location ~= locBasement )
+		player.think( "A veces, ideas de lo más extrañas me vienen a la mente." );
+	else	player.think( "Estoy amordazado, pero... ¡por Dios, quisiera poder gritar!" );
+
+	rtrue;
+];
+
+[ singSub;
+	shoutSub();
+];
+
+[ swingSub;
+	"No lograrás nada así en este momento.";
+];
+
+[ tasteSub;
+	"No tiene sentido.";
+];
+
+[ getCloseSub;
+	if ( second == Nothing ) {
+		if ( player.isTied() )
+			<<jump>>;
+		else	"Ahora no tiene mucho sentido.";
+	}
+
+	if ( noun == player ) {
+		<<jump>>;
+	} else {
+		if ( player.isTied() ) {
+			"¿Cómo hacer tal cosa, estando atado?";
+		}
+
+		"Ahora no tiene demasiado sentido.";
+	}
+];
+
+[ testBody;
+	return ( noun == miembros );
+];
+
+Verb meta 'ayuda' 'pistas' 'pista'
+    * -> help
+;
+
+Verb meta 'creditos' 'autor'
+    * -> Credits
+;
+
+extend 'salta'
+        * 'de'/'del' noun -> JumpOver
+;
+
+extend 'mastica' replace
+	* -> Squeeze
+	* noun -> Squeeze
+	* 'a' held -> Squeeze
+	* 'al' held -> Squeeze
+;
+
+Verb 'muerde' = 'mastica';
+
+Verb 'llora'
+	* -> Cry
+;
+
+Verb 'xyzzy'
+	* -> Magic
+;
+
+Verb 'acerca'
+	* creature -> getClose
+	* noun -> getClose
+	* 'a//'/'al' creature -> getClose
+	* 'a//'/'al' noun -> getClose
+	* creature noun -> getClose
+	* 'a//'/'al' creature 'a//'/'al'/'hacia'/'hasta' noun -> getClose
+;
+
+Verb 'acercate' = 'acerca';
+VerboIrregular "acercate" with infinitivo "acercarte";
+
+Extend 'frota' first
+	* noun 'con'/'contra'/'a'/'al'/'usando' noun -> Rub
+;
+
+Extend 'corta' first
+	* noun 'con'/'contra'/'a'/'al'/'usando' noun -> Cut
+;
+
+Extend 'retuerce' replace
+	* -> Swing
+	* noun -> Swing
+	* 'a'/'al' creature -> Attack
+	* 'sobre' noun -> Swing
+	* noun 'sobre' noun -> Swing
+;
+VerboIrregular "retuerce" with infinitivo "retorcer";
+
+Extend 'agita' first
+	* -> Swing
+	* noun -> Swing
+	* 'sobre' noun -> Swing
+	* noun 'sobre' noun -> Swing
+;
+
+Verb 'balancea' 'desequilibra' 'mecerse' 'columpia'
+	* -> Swing
+	* noun -> Swing
+	* noun 'sobre' noun -> Swing
+;
+
+Verb 'cae'
+	* -> Fall
+	* 'sobre'/'en'/'hacia' noun -> Fall
+;
+
+extend 'grita' replace
+	* -> Shout
+;
+
+Extend 'coge' last
+	* noun 'con' noun=testBody -> Take
+;
+
+Verb 'vuelca' = 'empuja';
+VerboIrregular "vuelca" with infinitivo "volcar";
+
+Verb 'afloja' = 'quitate';
+Verb 'desata' = 'suelta';
+Verb 'libera' = 'suelta';
+Verb 'escupe' = 'deja';
+VerboIrregular "escupe" with infinitivo "escupir";
+
+Verb 'sorbe' = 'bebe';
+extend 'bebe' last
+	* 'de'/'del' noun -> Drink
+;
+
+Verb 'chupa' = 'bebe';
+Verb 'tirate'
+	* 'a//'/'al'/'en'/'sobre' noun -> Fall
+;
+Verb 'caete' = 'tirate';
+VerboIrregular "tirate" with infinitivo "tirarte";
+
+Extend 'echate' replace
+	* 'a//'/'al'/'en'/'sobre' noun -> Fall
+;
+VerboIrregular "echate" with infinitivo "echarte";
+
+Extend 'balanceate' first
+	* -> Swing
+	* 'sobre' noun -> Swing
+;
+
+Verb 'c' = 'coge';
+Verb 'd' = 'deja';

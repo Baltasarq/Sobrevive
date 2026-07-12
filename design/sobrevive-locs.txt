@@ -1,0 +1,698 @@
+Colina
+
+
+Al pie de la colina en realidad. Dos soldados británicos están 
+situados al lado de tu avión; uno podría decir que están 
+esperando a que alguien tome una foto. Alguna gente, 
+probablemente de algún pueblo cercano, se está reuniendo en 
+derredor. Parecen realmente enfadados: una barrera de 
+soldados los mantiene oportunamente alejados. Alguien que 
+adivinas es médico, se está ocupando de ti, mientras un oficial 
+espera pacientemente a que termine.
+
+Una multitud de enfadados vecinos te rodea.
+
+Puedes ver también un doctor y unos soldados.
+
+> ex multitud
+Esta gente se está volviendo más violenta a cada momento. Te 
+apuntan ferozmente con picas y horcas.
+
+> ex soldados
+Un oficial está de pie al lado del doctor. Les está dando órdenes 
+a un grupo de soldados. Una pareja de soldados guarda los 
+restos del avión, mientras los demás tratan de calmar a la 
+multitud.
+
+! La multitud: “¡Es el enemigo, matadlo!”...
+
+> ex oficial
+Un oficial está de pie al lado del doctor. Les está dando órdenes 
+a un grupo de soldados. Una pareja de soldados guarda los 
+restos del avión, mientras los demás tratan de calmar a la 
+multitud.
+
+> ex doctor
+De cuarenta y pico, gran bigote, su pelo está empezando a 
+ponerse gris. Sería probablemente difícil encontrar a alguien 
+con apariencia más inglesa. Es amable contigo, algo que dado el ambiente, no te esperabas.
+
+! La multitud: “¡Nos ha disparado! ¡Deberíamos colgarle!”...
+
+! El doctor: “Ahora está consciente.”...
+! El doctor: “¡Eh, hijo! ¿Puedes oirme?”...
+! Ernst Poschenrieder: “... Ja, ja...”...
+! El doctor: “¿Entiendes lo que digo?”...
+! Ernst Poschenrieder: “Ja...”...
+! Ernst Poschenrieder: “Sí... Puedo entenderle.”...
+! El oficial: “¡Vaya!... El alemán bastardo habla inglés...”...
+! El doctor: “Voy a examinarte, recibiste un fuerte golpe en la 
+espalda. Quédate quieto, por favor.”...
+
+! La multitud: “¡Dejad que nos encarguemos nosotros!”...
+! La multitud: “¡Maldito alemán!”...
+
+! De repente, el doctor se levanta y empieza a hablarte.
+! El doctor: “Bien, hijo. Recibiste un fuerte impacto, pero todo está 
+en su sitio. No hay huesos rotos, ni heridas graves, excepto 
+algunas magulladuras.”...
+! El oficial se vuelve hacia ti.
+
+! El oficial: “Bien. Ahora podemos llevarnos al “caballero” a las 
+instalaciones para interrogatorios.”...
+! “Puedes apostar que eso de “caballero” no ha sonado nada bien.”
+! El oficial hace una señal, y dos soldados salen corriendo a 
+alguna parte.
+
+! Unos soldados te ayudan a levantarte, mientras otros te atan 
+las manos a la espalda.
+
+! Entonces, aparece un camión, y te ayudan a meterte en la parte 
+de atrás. Empieza a moverse y toma una carretera cercana. Muy 
+pronto, tanto la colina, como el pueblo que se adivinaba en 
+lontananza quedan muy atrás.
+
+! Después de un tiempo considerable, acelera en lo que parece ser una carretera en ascenso constante.
+
+.end
+
+Trasera del camion
+
+No hay demasiado que contar. La fría ladera de la montaña 
+puede verse ocasionalmente a través de la abertura trasera. En 
+realidad, el paisaje más habitual es lo que se ve de la carretera, 
+con sendos montones de nieve acumulada en cada cuneta. Dos 
+soldados guardan la salida del camión, mientras tú ocupas el 
+lugar más próximo a la cabina, de la que no puedes ver nada. El 
+poderoso motor del camión ruge montaña arriba, quejándose 
+ocasionalmente del frío y la nieve con roncos tosidos 
+intermitentes.
+Dos soldados te vigilan estrechamente.
+
+> ex guardias
+Están callados y no parecen especialmente comunicativos. O al 
+menos, eso es lo que te parece.
+
+! > salta
+! “Sería fantástico. Pero estoy atado, y los guardias bloquean la 
+! única salida. Además, todavía no estoy recuperado.”
+
+! El viaje llega a su final...
+
+.end
+
+Cabana
+Este es, defnitivamente, el lugar más remoto en el que puedes 
+esperar ser encontrado. En medio de un collado, sólo una 
+pequeña carretera baja de la sierra.
+Parece que habéis llegado por fin al final de la ascensión. No 
+te sientes especialmente aliviado por el final del viaje.
+
+! Los guardias te bajan del camión, y te meten en la cabaña.
+
+! Escaleras abajo, la oscuridad parece intimidante. No sabes qué 
+estás haciendo aquí, y, especialmente, no sabes qué es lo que 
+esperan de ti.
+
+.end
+
+Sotano
+
+Frente a ti, la escalera alcanza con sus últimos peldaños una 
+tímida luminosidad que trata de penetrar patéticamente las 
+tinieblas en derredor de tu silla, cerca de una mesa que te oculta 
+los últimos peldaños. Un constante goteo en el suelo pétreo se 
+oye regularmente por detrás de ti, en alguna parte hacia tu 
+izquierda. Las paredes son de piedras irregulares, de diferentes 
+formas y tamaños constituyen la cimentación sobre la que se 
+asienta el humilde edificio. Una película de humedad cubre la 
+base de roca, mientras algunos huecos hacen de confortable 
+hogar para el musgo.
+Cerca de tu cabeza, el suelo de madera del primer, y único, piso 
+parece quejarse con crujidos que se repiten al ritmo del viento. 
+En alguna parte por encima, una ventana también retiembla a 
+merced de los elementos. 
+
+
+! Los soldados te cogen en volandas, haciéndote casi despegar de 
+la parte superior de la escalera, para aterrizar en el suelo de piedra. Te empujan y te obligan a sentarte en una silla, atandotus manos a la espalda, y después asegurando el torso al 
+respaldo. Finalmente, terminan por amordazarte, de manera que 
+no puedes articular palabra, aunque todavía puedes abrir y 
+cerrar los dientes un poco.
+
+! Saludan al doctor y suben las escaleras... la puerta queda 
+abierta.
+
+! El interrogador: “Bien, bien bien, ¿qué tenemos aquí?”...
+
+! El anciano interrogador limpia el sudor de su frente con un 
+pañuelo, Te fijas en que está sudando, lo cual es extraño, dadala temperatura ambiente. También parece ponerse más pálido y 
+macilento a cada segundo.
+
+! El interrogador: “Cualquier diría que parece hemos atrapado a 
+un ratoncito en nuestro pequeño país, ¿no es cierto? Quizás el 
+pequeño ratoncito nos hable de los planes de Alemania para 
+invadir Inglaterra.”...
+
+! No estás realmente seguro de si te está tomando el pelo o no, 
+pero, teniendo en cuenta que estás amordazado, tampoco es que 
+tengas muchas opciones de aclararlo.
+
+! “No le podría decir nada, aunque quisiera.”
+! Como no puedes hacer nada, simplemente te quedas mirándole. Te 
+das cuenta de que sólo estaba buscando algún tipo de efecto 
+teatral, que en realidad aquel hombre no esperaba ninguna 
+respuesta. Sólo entonces te das cuenta de lo asustado que 
+estás.
+
+! El interrogador: “Bueno...”
+
+! Hace una pausa, descansando su mano, con la palma abierta, 
+sobre el maletín. Probablemente, se trata de otro efecto 
+dramático, esta vez más pulido.
+
+! El interrogador: “Estamos buscando cierta información, y 
+creemos que precisamente tú, podrías ayudarnos. Incluso si no 
+quieres hacerlo.”
+
+! Palmea entonces la cubierta del maletín dos o tres veces.
+
+! Una fría sensación, como una pequeña explosión, recorre tu 
+espina dorsal.
+
+! “Vale, chicos. Estoy muerto de miedo. Enhorabuena. Lo habéis 
+conseguido.”
+
+! El interrogador: “Pero... como he podido ser tan descortés?”...
+
+! El interrogador: “Permítame que me presente. Mi nombre es Dr. 
+Smith.”
+
+! “Eso no me tranquiliza.”
+
+! Dr. Smith: “Sí, he puesto dos o tres cosas un poco peor de lo que 
+son, ¿no es cierto? Sólo se trata de responder las preguntas que te 
+haga. Eso es todo.”...
+! Te sientes aliviado.
+
+! Llena un vaso de agua y te lo tiende. Entonces sonríe de forma 
+forzada, como si repentinamente hubiera recordado algo 
+embarazoso, y deja el vaso momentáneamente encima de la mesa.
+
+! El Dr. Smith te mueve un poco la mordaza, de manera que puede 
+verter un poco de agua en tu boca. Te sientes agradecido por unmomento, pero enseguida, sin embargo, te das cuenta de que no 
+es agua, o al menos se trata de agua mezclada con algo más.
+
+! “Esto es fantástico. Estoy jugando a su ritmo, dejándome vencer 
+totalmente.”
+
+! Aunque estás concentrado en el personaje frente a ti, algún 
+rincón de tu cerebro es aún capaz de registrar que los guardiashan abandonado la cabaña, y están hablando fuera, aunque no 
+puedes distinguir lo que dicen.
+
+! El futuro inquisidor sonríe de manera ladina, consciente de su 
+triunfo.
+
+! “Me siento... mareado, de alguna forma... relajado. Qué raro.”
+
+! Dr. Smith: “Y estamos a punto de empezar, amigo mío, nuestro 
+pequeño juego. Puede llevar días, o meses, no nos importa. 
+Nosotros...”
+
+! La pálida cara del hombre parece sorprendida ahora.
+
+! Dr. Smith: “Nosotros...”
+! Entonces aprieta ansiosamente el borde de la mesa, como 
+queriendo demostrar un dolor repentino.
+
+! “¿Pero qué...?”
+! Los ancianos ojos te contemplan abiertos de par en par, 
+mirándote fijamente, aunque te das cuenta de que no te están 
+viendo.
+
+! Ahora está realmente pálido, casi blanco, Sus labios mostrando 
+por momentos un intenso color azul.
+
+! Cae al suelo.
+
+! Por fin, se rinde, y yace inmóvil. Sus ojos están mirando 
+ahora, sospechas, a un punto mucho más lejano de donde os 
+encontrais ambos. Su boca aún está abierta, pero estás bastanteseguro de que no está respirando en absoluto. Está muerto.
+
+! “Pero... ¿qué está pasando? ¿Acaso esto es parte del 
+interrogatorio?”
+
+! Eres plenamente consciente de tu estupidez apenas unos momentos después de que los interrogantes hagan eco en tu conciencia.
+
+! “Está muerto. ¡¿Esto es real?! ¡Y estoy atado aquí abajo!”
+
+>  ex ventana
+Muy por encima de ti.
+
+> grita
+“Estoy amordazado, pero... ¡por Dios, quisiera poder gritar!”
+
+! Estás terriblemente sediento.
+
+> ex suelo
+Frío suelo de piedra.
+
+> ex techo
+Sólo se ve la madera del piso superior.
+
+! Oyes a los guardias hablando entre sí ahí fuera, aunque no 
+puedes distinguir la conversación.
+
+> ex paredes
+Las paredes son de piedras irregulares, de diferentes formas y 
+tamaños constituyen la cimentación sobre la que se asienta el 
+humilde edificio. Una película de humedad cubre la base de 
+roca, mientras algunos huecos hacen de confortable hogar para 
+el musgo.
+
+! La conversación entre los guardias se convierte en un murmullo.
+
+! Te encuentras muy somnoliento. Te preguntas que habrá en esa 
+botella exactamente.
+
+! La tormenta parece volverse más furiosa a cada minuto que pasa.Las ráfagas de viento golpean violentamente las paredes de la 
+cabaña
+
+> ex mesa
+La mesa parece gastada, y múltiples grietas se aprecian en su 
+superficie. Es gruesa, sin embargo, y a prueba de bombas 
+después de todo. Como todo por aquí, una capa de humedad la 
+cubre casi por entero.Para poder hacer eso, sería necesario 
+librarse de las ataduras primero.
+
+! Te das cuenta de unos movimientos y sonidos frente a ti.
+! Pronto, resulta obvio saber a qué se deben: ratas.
+! Es increíble que puedan vivir aquí.
+
+> ex cadaver
+El cadáver del agente encargado de tu interrogatorio. Se está 
+poniendo cada vez más pálido y azul. En su cadáver hay un reloj.
+
+! Las ruidosas carcajadas de los soldados llegan a ti desde el 
+exterior.
+
+! El chillido de una rata te alcanza desde las profundidades de 
+la cabaña, por encima del ruido del viento.
+
+> ex reloj
+El reloj pinchbeck del interrogador. Muy bonito y valioso. Marca 5:01 pm.
+Parece como si la tormenta estuviera justo encima de la cabaña.A cada rayo le sucede un trueno instantáneamente.
+
+! Parece como si la tormenta estuviera justo encima de la cabaña.A cada rayo le sucede un trueno instantáneamente.
+
+> ex panuelo
+El pañuelo de tu interrogador. Probablemente no demasiado 
+limpio, pero tiene buena apariencia de todas formas.
+
+! Oyes a los guardias hablando entre sí ahí fuera, aunque no 
+puedes distinguir la conversación.
+
+> ex vaso
+Un vaso de cristal que no posee ninguna característica fuera de 
+lo común.
+
+
+! La conversación entre los guardias se convierte en un murmullo.
+
+! Después de un largo momento de silencio sepulcral, oyes lo que 
+adivinas es la puerta de un camión cerrándose a lo lejos.
+
+! El motor arranca de nuevo y acelera monte abajo.
+
+! Tratas desesperadamente de gritar, si bien no puedes más que 
+emitir gruñidos.
+
+! En cualquier caso, hace ya tiempo que el camión está demasiado 
+lejos.
+
+! Te encuentras abandonado en el medio de ninguna parte. Solo. 
+Atado. Indefenso.
+
+! Para ser exacto, solo no estás: el cadáver tendrá que pasar 
+como compañero..
+
+! “Eso no me consuela nada.”
+!
+Cabeceas un par de veces. Es desagradable, pues en ciertos 
+momentos parece inundarte una necesidad imbatible de dormir.
+
+! La tormenta ruge fuera de la cabaña.
+
+! Las ratas parecen jugar la una con la otra bajo las escaleras.
+
+> ex ratas
+Asquerosos animales.
+
+> ex botella
+Una botella verdosa, llena de agua. No tiene tapón.
+
+! Un golpe de viento golpea con furia la pared oeste de la 
+cabaña, pareciendo, a tus ojos, combarse hacia dentro. 
+Afortunadamente, la ráfaga deja de soplar, y la pared 
+sobrevive.
+
+> ex maletin
+Un caja de mediano tamaño, con forma de maletín, y recubierta 
+de cuero.
+
+> ex escalera
+Bastos peldaños que conducen a la superficie.
+
+! Una rata se mantiene sobre sus patas traseras, oliendo alguna 
+cosa en el aire.
+
+! Sientes que necesitas dormir.
+
+! Necesitas beber, y necesitas hacerlo ahora. Esto es muy 
+incómodo.
+
+! > acercate a la mesa
+! Con gran esfuerzo, sacudes tu cuerpo de forma extraña tratando 
+de saltar. Tratas de simular el movimiento del salto, 
+consiguiendo realmente avanzar hacia delante. Alcanzas la mesa,y ahora el cadáver está a tu derecha, ligeramente tras de ti.
+
+! “Puede que esto no me lleve a ninguna parte, pero desde luego es 
+mucho mejor que no hacer nada.”
+
+! > empuja botella
+! Das pequeños golpes con tu nariz hasta que la botella y el 
+pañuelo están alineados
+
+! Una violenta ráfaga golpea una ventana más arriba.
+
+! > empuja panuelo
+Tratas de mover el pañuelo, pero finalmente decides concentrar 
+tus esfuerzos en la botella.
+
+! La botella cae sobre la mesa, derramando su contenido sobre el 
+pañuelo, ahora empapado.
+
+! Un par de ratas se acercan al cadáver y comienzan a masticar lacarne muerta. Un momento después, parecen perder el interés y 
+se alejan.
+
+> coge panuelo
+Aunque la mordaza te limita muchísimo, coges el pañuelo con la 
+parte exterior de tus labios. ¡Te sientes victorioso!.
+Cogido.
+
+! Cierras los ojos. Entonces los abres de nuevo, como despertando 
+de una pesadilla. Desgraciadamente, esto no es una pesadilla de 
+la que te puedas despertar.
+! Tu boca se encuentra muy seca. Es muy desagradable y además, 
+te hace sentir enfermo.
+
+! > bebe panuelo
+! Sabes que estabas sediento, pero ha sido terrible. Bebes el 
+agua que proviene del pañuelo, y la sed cesa por un momento.
+
+! “Por lo menos, no moriré de deshidratación en las próximas 
+horas.”
+! Vuelves a soltar el pañuelo sobre la mesa.
+
+! La inconsciencia te invade casi al instante.
+
+! Te sientes adormilado. Cabeceas, varias veces, rebotando tu 
+cabeza contra tu pecho. Luchas contra ello, una, dos, tres 
+veces, y, finalmente, caes rendido.
+
+! Caes en un sueño que es por momentos reparador, por momentos 
+frenético.
+
+! Hasta que algo te distrae del descanso...
+
+! ¡CRASH!
+
+! ¡THUMP!
+
+! Un gran ruido te despierta. No podrías decir cómo ha pasado, 
+pero la copa de un árbol se ha abierto paso dentro del sótano 
+al caer. Aunque algunas partes de techo se han roto, 
+principalmente es el muro opuesto a ti el que exhibe una gran 
+brecha y parece a punto de derrumbarse.
+
+! “La tormenta debe de haber debilitado el árbol y haberlo lanzado 
+contra la cabaña. ¡Oh, Dios mío!”
+
+! Tiemblas de frío. O eso supones. Sí, ahora el frío ya no sólo 
+está en todas partes, sino que también se cuela por el boquete 
+abierto en el muro. La nieve entra al soplo de la tempestad, 
+amontonándose en la entrada donde yacen las ramas del árbol.
+
+! Esperas,... te desesperas, debería...
+
+! Y entonces... nada. Si esperabas que al menos este ruido 
+dispararía una alarma o alertaría a algún otro guardia, estabasequivocado.
+
+! “¿Mortalmente equivocado?”
+
+! Ríes. Histéricamente, desquiciadamente. En tu imaginación tu 
+risa de locura hace eco contra lo que queda de las paredes de 
+la cabaña, pero cuando quieres darte cuenta no es más que un 
+patético sonido amortiguado por la mordaza, que se convierte 
+rápidamente en gimoteo.
+
+! “Soy patético. Mi patética vida no vale nada, no importa nada en 
+medio de la nada.”
+
+! Suspiras. Tratas de respirar con normalidad.
+
+! “No es el momento de empezar a pensar así, me temo.”
+
+! Sientes un escalofrío.
+
+! “En realidad, la situación no ha cambiado nada. Sólo hace un 
+poco más de frío.”
+! Tus pies están fríos. Es muy desagradable.
+
+! “Es el mejor momento para pensar positivamente.”
+! Tratas de acomodarte para pasar la noche. Es más difícil. Hace 
+mucho más frío, acompañador de mucho más ruido.
+
+! Pero también estás agotado...
+
+! “Física y emocionalmente, me temo.”
+! Apoyas la barbilla contra el pecho. En seguida te sientes 
+somnoliento...
+
+! ¡Thump!
+
+! No sabes cuánto tiempo llevas durmiendo.
+
+! Un golpe pesado, como algo que cae al suelo, te despierta.
+
+! “¿Eh?... ¿Qué?... ¿Qué pasa?”
+! “Parecía que algo golpeaba el suelo...”
+! Definitivamente, algo había caido al suelo. Una gran parte de 
+la pared del muro, que había quedado precariamente colgada del 
+techo, después de que cayera el árbol.
+
+! Pero eso no sería motivo de pánico.
+
+! Lo que realmente daba miedo eran aquellos dos pequeños puntos 
+que ahora eras capaz de ver a través del hueco en la pared, másgrande que antes, si cabe.
+
+! “¡Venga, ya...! No es nada.”
+! “Seguro que no es nada, sólo algún tipo de ilusión óptica.”
+! Llegaste a convencerte a ti mismo, durante un segundo, de que 
+estabas a salvo. Se trataba de algún caprichoso juego de 
+luces... Aunque alguna parte de tu mente era temerosamente 
+consciente de que la única luz presente era la que provenía delprimer piso y se colaba por la puerta: pero era tan débil que 
+no explicaba aquel extraño par de puntos.
+
+! “Seguro. Es sólo la luz reflejándose en algo. Bueno, algún par de 
+cosas...”
+! Buscaste algún par de objetos metálicos que explicaran aquello,pero no pudiste encontrarlos.
+
+! Y eso hizo que volvieras a tu estado de alerta. Aunque no 
+estabas haciendo ningún esfuerzo, jadeabas pesadamente. Los 
+puntos aún no se habían movido, pero temías que lo hicieran en 
+cualquier momento. Lo que era todavía peor, si tuvieras que 
+decir a dónde estaba apuntando aquella fantasmagórica mirada...
+
+! “Me apuntan a mi.”
+! Vuelves a sentir un escalofrío Pero esta vez no es por el frío.Ni siquiera lo sientes ya. Estás demasiado atemorizado, muerto 
+de miedo.
+
+! “Vamos, cálmate... No es... nada.”
+! “Nada.”
+! Entonces ambos puntos parpadearon... al mismo tiempo.
+
+! “¿Pero qué...?”
+! Que aquello fuera una ilusión óptica era indefendible. Cuando 
+además ambos puntos empezaron también a moverse, exactamente alunísono, no tuviste más remedio que admitir que algún tipo 
+peligro se aproximaba, de igual forma que un nudo se iba 
+formando en tu garganta.
+
+! Ambos puntos se volvieron más grandes y más brillantes a medidaque que se acercaban a ti, hasta que, repentinamente, la figuraalbergando aquel par de ojos fantasmales entró en el débil 
+círculo de luz proveniente de las escaleras.
+
+! “¡Dios me guarde! ¡Es un lobo enorme!”
+! El lobo seguía moviéndose bajo la tenue luz, seguía movíendose 
+hacia... ti. Después de un momento, sin embargo...
+
+! “No me estaba mirando a mi. Mira... al cadaver”
+! Quizás el olor a descomposición del cadáver le había atraído a 
+aquella bestia hasta allí.
+
+! Lanzas una mirada rápida al cadáver, y otra, temerosa, al lobo.
+
+! “¡Ahora sí me está mirando a mi!”
+! Fijando su mirada en ti, muestra los dientes y gruñe...
+
+! “No puede ser verdad. ¡Oh, Dios mío, no puede estar pasándome a 
+mi!”
+! El lobo mostró sus dientes de nuevo, acercándose al cadáver 
+mientras fija la mirada en ti.
+
+! “No parece darse cuenta de que estoy atado.”
+! Con un movimiento rápido que demuestra que no le interesas en 
+absoluto, ha mordido ya al hombre y está masticando su carne. 
+Grandes charcos manchan el suelo a su alrededor en segundos, alescapar chorros de sangre de la boca de la bestia.
+
+! En cuestión de minutos, el cadáver ha sido totalmente comido y 
+masticada ante tus aterrorizados ojos. El lobo te mira de 
+nuevo, relamiéndose, satisfecho.
+
+! “¿Y ahora qué? ¿¡Me toca a mi!?”
+! “Dios santo! ¿Podría esta fiera salvaje estar hambrienta todavía? 
+! Por el amor de Dios, ¿estoy a salvo o no?”
+! El lobo clava su mirada en ti, mostrando algo de su dentadura 
+ensangrentada. Quizás esté calculando si mereces la pena como 
+postre o no. O quizás, simplemente se pregunta si tiene más 
+hambre.
+
+! “¡Por Dios santo! ¡Santa Madre de Dios, no dejes que pase!”
+! El sudor cubre tu cuerpo bajo tus ropas, alrededor de tus 
+ataduras. Indefenso, sabes que no puedes hacer nada. No puedes 
+evitar que tu mente invoque lo que te parece que serán tus 
+últimos pensamientos. Tu familia, allá en Alemania. Tu casa... 
+cualquier otra cosa parece tan poco valiosa ahora. Tu avión, laLuftwaffe, la guerra. Un malgasto de vida y de fuerzas. De 
+tiempo de vida... La vida parece diferente repentinamente 
+ahora: preciosa, escasa, especial... desde un punto de vista 
+que no pudiste apreciar antes.
+
+! “Dios nos bendiga a todos.”
+! El lobo gira la cabeza hacia el cadáver de nuevo.
+
+! Y entonces se da la vuelta y se va.
+
+! Una inspiración profunda, y después un largo suspiro. Después 
+de un momento, abres tus ojos de nuevo.
+
+! “¡No puedo creelo! ¡No puedo creerlo! ¡Estoy vivo!”
+! Las lágrimas emborronan tu vista, y frenéticamente lloras en lamás profunda desesperación. Y de alegría. Y de desesperación denuevo.
+
+! Después de un momento, comienzas a relajarte. El estrés del 
+episodio se cierne de una sola vez sobre ti, desmayándote en unsueño reparador.
+
+! Despiertas. Bueno, es una manera de describirlo. Sería más 
+adecuado decir que simplemente abres los ojos.
+
+! Ha amanecido otro día. Rayos de cálido sol entran en el sótano.Sin embargo, es bastante tarde. Debe de ser un efecto 
+secundario de lo que sea que metieran en esa bebida.
+
+! > ex cuerdas
+! Estas firmemente amordazado, además de atado a la silla.
+
+! Un grupo de ratas está cerca del cadáver, comiendo de entre las costillas.
+
+! > empuja silla
+Columpias tu silla, hasta que consigues hacerte caer sobre el 
+cadáver.
+
+! Es un impacto más o menos duro, aunque la carne asquerosamente 
+ablandada amortigua la caída.
+
+! Como habías previsto, las ratas, que estaban masticando la 
+carne del cadáver, empiezan a mordisquear las cuerdas que 
+suejtan tus manos. Esperas que esto vaya a funcionar. Las ratasmuerden tus manos y parte de la espalda también, pero decides 
+esperar y aguantar pacientemente.
+
+“Bueno, tampoco es que tenga muchas más opciones.”
+Las ratas muerden tus manos continuamente. Es doloroso.
+
+! Finalmente, te las arreglas para soltarte una mano, luego la 
+otra. Te deshaces de la mordaza, y de todas las demás ataduras.Te pones de pie, y gritas, liberando así la rabia y la 
+frustración sufridas, y guardadas durante largo tiempo. Si no 
+largo, desde luego, intenso.
+
+! Una alegría irreprimible te invade. ¡Estás vivo!. Ahora sí, el 
+sonido de tus carcajadas hace eco en todo el sótano.
+
+! Piensas durante un momento sobre sentarte en la silla de nuevo;finalmente, descartas la idea con un gruñido, coges la silla y 
+la lanzas contra la pared trasera. Repentinamente, estás 
+furioso, y entonces otra vez feliz, y ambos sentimientos se 
+entremezclan creando una combinación explosiva. En la 
+extenuación, la ira abandona el combate, y sólo puedes sentir 
+felicidad plena.
+
+! Toda tu energía se agota completamente. Ahora te sientes 
+completamente calmado, y sólo eres capaz de subirte a la mesa yrecostarte, tratar de recuperar el aliento.
+
+! “¿Y este maletín?¿Qué tendría dentro?”
+Lo abres muy despacio, temeroso ante el pensamiento de lo que 
+te pudieran haber hecho con lo que había dentro. Por fin, su 
+contenido refleja la luz, y no puedes creer lo que ven tus 
+ojos...
+
+! El maletín solo contiene una vajilla. Por un momento, parece 
+que brota de otra persona, pero eres tú. No has podido evitar 
+lanzarte a una risa histérica, que acaba en llanto. Tiene que 
+ser una broma. No puede ser posible.
+
+! Era un montaje, un fraude. No iba a pasar nada. Sólo querían 
+asustarte, para obtener toda la información que pudieran 
+sonsacarte. Todo a través de un montaje cirquense, de terror. 
+Miedo a cambio de información.
+
+! Resoplas, como riendo a tu pesar.
+
+! “Hicieron un trabajo jodidamente bueno.”
+
+! Te encaminas hacia la escalera, cansado, exhausto, derrotado. 
+Las primeras preguntas sobre qué hacer ahora saltan de tu 
+mente.
+
+! Sales de la cabaña lentamente, con cuidado... Los ojos reciben 
+más claridad de la que pueden soportar, y el aire fresco golpeatu cara. Al poco, tus ojos se acostumbran a la luz, y todo se 
+transforma en un momento muy agradable, notando como una 
+sensación de bienestar se extiende por tu cuerpo. Cierras los 
+ojos de nuevo y respiras, como si fuese un acto totalmente 
+nuevo y apasionante.
+
+! Tras un rato, abandonas la cabaña para dirigirte a una pequeña elevación del terreno que domina el valle.
+
+! Suspiras. Un paisaje maravilloso. Respiras lentamente ahora, 
+dejando que el aire escape durante un largo momento tras cada 
+inspiración. Lo estás disfrutando.
+
+! Te das cuenta de que no has visto nada parecido hasta ahora, nisiquiera desde tu avión, nunca con este detalle de cada roca, 
+cada árbol, cada sombra, o cada reflejo del sol.
+
+! No tienes ni idea de lo que vas a hacer ahora. No lo sabes, 
+pero...
+
+! “No me importa. Estoy vivo. Eso es lo realmente importante.”
+Te sientas en una roca plana, dejando que tus ojos vaguen por 
+el magnífico valle. Sabes que tienes mucho, mucho tiempo.
+
+.end
+
+Vista sobre el valle
+El sol se está poniendo. La vista es maravillosa, indescriptible. 
+Un mar de nubes se extiende bajo tus pies hasta el horizonte. El 
+valle se estira desde la elevación hasta... algún lugar invisble 
+bajo las nubes. Los árboles componen una pintoresca mezcla de 
+verde y blanco, cubriendo todas las montañas que te rodean, 
+coronados por retazos de niebla.
+
+
+
+
+
+

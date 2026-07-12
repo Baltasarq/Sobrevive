@@ -1,0 +1,36 @@
+Curiosidades
+
+Este tipo de juego es el arquetípico del juego casual, algo a lo quededicar más o menos unos minutos y terminar rápido. 
+Normalmente, este tipo de juegos son de una sola localidad, con 
+un montón de objetos y puzzles a resolver, que a veces 
+coinciden con un determinado argumento y, sin embargo, la 
+mayor parte de las veces no. Pero es que esas eran las 
+condiciones que pedían desde el concurso al que esta obra de 
+ficción fue presentada. Esta aventura gráfico-textual la presenté 
+al concurso de juegos casuales de JayisGames, una web sobre 
+juegos “casual”, que esta vez decidió centrarse sobre los juegos 
+de texto. De hecho, la versión que se presentó al concurso es la 
+versión “sólo texto”.
+
+Este relato interactivo está basado en una historia real. Encontréparte de los detalles en internet mientras buscaba algo que me inspirara para un juego acerca de una “escapatoria”. Lo cierto esque estoy un poco cansado de la típica trama de los aliados 
+capturados por los malvados agentes del eje, así que decidí 
+buscar algo que sugiriera exactamente la situación contraria.
+Fue entonces cuando me encontré con un avión de combate 
+alemán, que tuvo que realizar un aterrizaje forzoso en suelo 
+
+inglés, y tras un tiempo de investigación por internet descubrí 
+que podría perfectamente haber sido Ernst Poschenrieder, 
+quien efectivamente fue capturado tras estrellar su 
+Messerschmitt en 1940. Por supuesto, su historia fue muchísimo 
+menos dramática.
+Después de un combate aéreo, que motivó el aterrizaje forzoso, 
+fue entregado a la policía militar inglesa. Varios años tras laguerra, volvió al pueblo (BroomHill, en Kent, en 1955) para darlas gracias a la chica que le había ayudado, y al médico que lehabía atendido. Estos le habrían salvado de una multitud de 
+paisanos enfurecidos, armados con azadas y y otros aperos de 
+cultivo. El médico, además, le había atendido de una fuerte 
+contusión en la espalda. 
+
+Primera versión en diciembre de 2009.
+Traducido al español en mayo-julio de 2010
+Portado a relato interactivo con fi.js en Agosto de 2020.
+
+Baltasar, baltasarq@gmail.com.

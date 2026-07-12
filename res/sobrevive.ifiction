@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ifindex version="1.0" xmlns="http://babel.ifarchive.org/protocol/iFiction/">
+    <story>
+        <identification>
+            <ifid>3E5DF125-17D9-42D3-A901-AA1782D9386B</ifid>
+            <format>html</format>
+        </identification>
+        <bibliographic>
+            <title>Sobrevive</title>
+            <author>Baltasar</author>
+            <language>ES</language>
+            <headline>Capturado por el enemigo, escapar será la menor de tus preocupaciones...</headline>
+            <genre>fiction</genre>
+            <forgiveness>polite</forgiveness>
+            <description>Tu avión se estrelló en Inglaterra en la II Guerra Mundial. Eres capturado para ser interrogado. Lo que no podías prever, es que escapar sería la menor de tus preocupaciones...</description>
+        </bibliographic>
+        <contacts>
+            <authoremail>baltasarq@gmail.com</authoremail>
+            <url>http://baltasarq.info/</url>
+        </contacts>
+        <release>
+            <version>3</version>
+            <releasedate>2020/08/12</releasedate>
+        </release>
+        <colophon>
+            <generator>Babble</generator>
+            <originated>2020/08/12</originated>
+        </colophon>
+    </story>
+</ifindex>

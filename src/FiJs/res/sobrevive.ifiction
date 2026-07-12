@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ifindex version="1.0" xmlns="http://babel.ifarchive.org/protocol/iFiction/">
+    <story>
+        <identification>
+            <ifid>7323e6c4-831f-449d-934a-6e4bd8f43272</ifid>
+            <format>glulx</format>
+        </identification>
+        <bibliographic>
+            <title>Sobrevive</title>
+            <author>Baltasar</author>
+            <language>ES</language>
+            <headline>Terror en la oscuridad</headline>
+            <genre>Fiction</genre>
+            <description>Tu avión se estrelló en Inglaterra en la II Guerra Mundial. Eres capturado para ser interrogado. Lo que no podías prever, es que escapar sería la menor de tus preocupaciones...</description>
+        </bibliographic>
+        <contacts>
+            <authoremail>baltasarq@yahoo.es</authoremail>
+            <url>http://caad.es/baltasarq/</url>
+        </contacts>
+        <release>
+            <version>2</version>
+            <releasedate>2012/01/10</releasedate>
+        </release>
+        <colophon>
+            <generator>Babble</generator>
+            <originated>2012/01/10</originated>
+        </colophon>
+    </story>
+</ifindex>

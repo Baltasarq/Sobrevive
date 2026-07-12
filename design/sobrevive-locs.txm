@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<Mapa >
+<LocInic>Colina</LocInic>
+<Locs >
+<Loc >
+<Nombre>Cabana</Nombre>
+<Desc>
+Este es, defnitivamente, el lugar más remoto en el que puedes 
+esperar ser encontrado. En medio de un collado, sólo una 
+pequeña carretera baja de la sierra.
+Parece que habéis llegado por fin al final de la ascensión. No 
+te sientes especialmente aliviado por el final del viaje.
+estás haciendo aquí, y, especialmente, no sabes qué es lo que 
+esperan de ti.</Desc>
+</Loc>
+
+<Loc >
+<Nombre>Colina</Nombre>
+<Desc>
+Al pie de la colina en realidad. Dos soldados británicos están 
+situados al lado de tu avión; uno podría decir que están 
+esperando a que alguien tome una foto. Alguna gente, 
+probablemente de algún pueblo cercano, se está reuniendo en 
+derredor. Parecen realmente enfadados: una barrera de 
+soldados los mantiene oportunamente alejados. Alguien que 
+adivinas es médico, se está ocupando de ti, mientras un oficial 
+espera pacientemente a que termine.
+Una multitud de enfadados vecinos te rodea.
+Puedes ver también un doctor y unos soldados.</Desc>
+</Loc>
+
+<Loc >
+<Nombre>Sotano</Nombre>
+<Desc>
+Frente a ti, la escalera alcanza con sus últimos peldaños una 
+tímida luminosidad que trata de penetrar patéticamente las 
+tinieblas en derredor de tu silla, cerca de una mesa que te oculta 
+los últimos peldaños. Un constante goteo en el suelo pétreo se 
+oye regularmente por detrás de ti, en alguna parte hacia tu 
+izquierda. Las paredes son de piedras irregulares, de diferentes 
+formas y tamaños constituyen la cimentación sobre la que se 
+asienta el humilde edificio. Una película de humedad cubre la 
+base de roca, mientras algunos huecos hacen de confortable 
+hogar para el musgo.
+Cerca de tu cabeza, el suelo de madera del primer, y único, piso 
+parece quejarse con crujidos que se repiten al ritmo del viento. 
+En alguna parte por encima, una ventana también retiembla a 
+merced de los elementos. 
+la parte superior de la escalera, para aterrizar en el suelo de piedra. Te empujan y te obligan a sentarte en una silla, atandotus manos a la espalda, y después asegurando el torso al 
+respaldo. Finalmente, terminan por amordazarte, de manera que 
+no puedes articular palabra, aunque todavía puedes abrir y 
+cerrar los dientes un poco.
+abierta.
+pañuelo, Te fijas en que está sudando, lo cual es extraño, dadala temperatura ambiente. También parece ponerse más pálido y 
+macilento a cada segundo.
+un ratoncito en nuestro pequeño país, ¿no es cierto? Quizás el 
+pequeño ratoncito nos hable de los planes de Alemania para 
+invadir Inglaterra.”...
+pero, teniendo en cuenta que estás amordazado, tampoco es que 
+tengas muchas opciones de aclararlo.
+das cuenta de que sólo estaba buscando algún tipo de efecto 
+teatral, que en realidad aquel hombre no esperaba ninguna 
+respuesta. Sólo entonces te das cuenta de lo asustado que 
+estás.
+sobre el maletín. Probablemente, se trata de otro efecto 
+dramático, esta vez más pulido.
+creemos que precisamente tú, podrías ayudarnos. Incluso si no 
+quieres hacerlo.”
+espina dorsal.
+conseguido.”
+Smith.”
+son, ¿no es cierto? Sólo se trata de responder las preguntas que te 
+haga. Eso es todo.”...
+forzada, como si repentinamente hubiera recordado algo 
+embarazoso, y deja el vaso momentáneamente encima de la mesa.
+verter un poco de agua en tu boca. Te sientes agradecido por unmomento, pero enseguida, sin embargo, te das cuenta de que no 
+es agua, o al menos se trata de agua mezclada con algo más.
+totalmente.”
+rincón de tu cerebro es aún capaz de registrar que los guardiashan abandonado la cabaña, y están hablando fuera, aunque no 
+puedes distinguir lo que dicen.
+triunfo.
+pequeño juego. Puede llevar días, o meses, no nos importa. 
+Nosotros...”
+queriendo demostrar un dolor repentino.
+mirándote fijamente, aunque te das cuenta de que no te están 
+viendo.
+por momentos un intenso color azul.
+ahora, sospechas, a un punto mucho más lejano de donde os 
+encontrais ambos. Su boca aún está abierta, pero estás bastanteseguro de que no está respirando en absoluto. Está muerto.
+interrogatorio?”</Desc>
+</Loc>
+
+<Loc >
+<Nombre>Trasera del camion</Nombre>
+<Desc>
+No hay demasiado que contar. La fría ladera de la montaña 
+puede verse ocasionalmente a través de la abertura trasera. En 
+realidad, el paisaje más habitual es lo que se ve de la carretera, 
+con sendos montones de nieve acumulada en cada cuneta. Dos 
+soldados guardan la salida del camión, mientras tú ocupas el 
+lugar más próximo a la cabina, de la que no puedes ver nada. El 
+poderoso motor del camión ruge montaña arriba, quejándose 
+ocasionalmente del frío y la nieve con roncos tosidos 
+intermitentes.
+Dos soldados te vigilan estrechamente.</Desc>
+</Loc>
+
+<Loc >
+<Nombre>Vista sobre el valle</Nombre>
+<Desc>
+El sol se está poniendo. La vista es maravillosa, indescriptible. 
+Un mar de nubes se extiende bajo tus pies hasta el horizonte. El 
+valle se estira desde la elevación hasta... algún lugar invisble 
+bajo las nubes. Los árboles componen una pintoresca mezcla de 
+verde y blanco, cubriendo todas las montañas que te rodean, 
+coronados por retazos de niebla.</Desc>
+</Loc>
+
+</Locs>
+
+<Objs >
+<Obj >
+<Nombre>botella</Nombre>
+<Desc>Una botella verdosa, llena de agua. No tiene tapón.cabaña, pareciendo, a tus ojos, combarse hacia dentro. Afortunadamente, la ráfaga deja de soplar, y la pared sobrevive.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>cadaver</Nombre>
+<Desc>El cadáver del agente encargado de tu interrogatorio. Se está poniendo cada vez más pálido y azul. En su cadáver hay un reloj.exterior.la cabaña, por encima del ruido del viento.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>doctor</Nombre>
+<Desc>De cuarenta y pico, gran bigote, su pelo está empezando a ponerse gris. Sería probablemente difícil encontrar a alguien con apariencia más inglesa. Es amable contigo, algo que dado el ambiente, no te esperabas.espalda. Quédate quieto, por favor.”...en su sitio. No hay huesos rotos, ni heridas graves, excepto algunas magulladuras.”...instalaciones para interrogatorios.”...alguna parte.las manos a la espalda.de atrás. Empieza a moverse y toma una carretera cercana. Muy pronto, tanto la colina, como el pueblo que se adivinaba en lontananza quedan muy atrás.</Desc>
+<estaEn>Colina</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>escalera</Nombre>
+<Desc>Bastos peldaños que conducen a la superficie.cosa en el aire.incómodo.de saltar. Tratas de simular el movimiento del salto, consiguiendo realmente avanzar hacia delante. Alcanzas la mesa,y ahora el cadáver está a tu derecha, ligeramente tras de ti.mucho mejor que no hacer nada.”pañuelo están alineadosTratas de mover el pañuelo, pero finalmente decides concentrar tus esfuerzos en la botella.pañuelo, ahora empapado.se alejan.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>guardias</Nombre>
+<Desc>Están callados y no parecen especialmente comunicativos. O al menos, eso es lo que te parece.</Desc>
+<estaEn>Trasera del camion</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>maletin</Nombre>
+<Desc>Un caja de mediano tamaño, con forma de maletín, y recubierta de cuero.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>mesa</Nombre>
+<Desc>La mesa parece gastada, y múltiples grietas se aprecian en su superficie. Es gruesa, sin embargo, y a prueba de bombas después de todo. Como todo por aquí, una capa de humedad la cubre casi por entero.Para poder hacer eso, sería necesario librarse de las ataduras primero.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>multitud</Nombre>
+<Desc>Esta gente se está volviendo más violenta a cada momento. Te apuntan ferozmente con picas y horcas.</Desc>
+<estaEn>Colina</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>oficial</Nombre>
+<Desc>Un oficial está de pie al lado del doctor. Les está dando órdenes a un grupo de soldados. Una pareja de soldados guarda los restos del avión, mientras los demás tratan de calmar a la multitud.</Desc>
+<estaEn>Colina</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>panuelo</Nombre>
+<Desc>El pañuelo de tu interrogador. Probablemente no demasiado limpio, pero tiene buena apariencia de todas formas.puedes distinguir la conversación.</Desc>
+<estaEn>Sotano</estaEn>
+</Obj>
+
+<Obj >
+<Nombre>paredes</Nombre>
+<Desc>Las paredes son de piedras irregulares, de diferentes formas y tamaños constituyen la cimentación sobre la que se asienta el humilde edificio. Una película de humedad cubre la base de roca, mientras algunos huecos hacen de confortable hogar para el musgo.botella exactamente.cabaña</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>ratas</Nombre>
+<Desc>Asquerosos animales.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>reloj</Nombre>
+<Desc>El reloj pinchbeck del interrogador. Muy bonito y valioso. Marca 5:01 pm.Parece como si la tormenta estuviera justo encima de la cabaña.A cada rayo le sucede un trueno instantáneamente.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>soldados</Nombre>
+<Desc>Un oficial está de pie al lado del doctor. Les está dando órdenes a un grupo de soldados. Una pareja de soldados guarda los restos del avión, mientras los demás tratan de calmar a la multitud.</Desc>
+<estaEn>Colina</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>suelo</Nombre>
+<Desc>Frío suelo de piedra.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>techo</Nombre>
+<Desc>Sólo se ve la madera del piso superior.puedes distinguir la conversación.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>vaso</Nombre>
+<Desc>Un vaso de cristal que no posee ninguna característica fuera de lo común.adivinas es la puerta de un camión cerrándose a lo lejos.emitir gruñidos.lejos.Atado. Indefenso.como compañero..Cabeceas un par de veces. Es desagradable, pues en ciertos momentos parece inundarte una necesidad imbatible de dormir.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+<Obj >
+<Nombre>ventana</Nombre>
+<Desc>Muy por encima de ti.</Desc>
+<estaEn>Sotano</estaEn>
+<Escenario>S</Escenario>
+</Obj>
+
+</Objs>
+
+</Mapa>
+
